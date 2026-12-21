@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARTESA · Avance de Actividades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ee;--card:#fffdfa;--line:#e4dacd;--ink:#2a2420;--muted:#5e5048;--muted2:#74655a;--green:#506746;--green-ink:#3c5034;--green-soft:#e3ebe0;--green-soft2:#e9eee6;--teal:#235f70;--teal-ink:#1d4f5d;--teal-soft:#dfe8ec;--beige:#efe8df;--red:#8d2e1e;--red-soft:#f6e3de;--amber-soft:#f6efe4;--amber-line:#e0cfb2;--amber-ink:#7a5a14;--accent:#f3d9c4;--orange:#d4520f}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--teal)}
+.shell{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:var(--green);padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:60px}
+.top .back{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.16);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.top .titulo{color:#fff;font-size:16px;font-weight:600;flex:1;line-height:19px}
+.top .marca{color:var(--accent);font-size:13px;font-weight:500;flex:1}
+.top img{height:20px;width:auto;display:block}
+.top img.grande{height:24px}
+.top .sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
+main{flex:1;padding:16px 16px 104px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+h2{margin:0;font-size:15px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}.small{font-size:12px}.xs{font-size:11px}.center{text-align:center}.b{font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card.pad14{padding:14px}
+.fila{display:flex;align-items:center;gap:10px}
+.fila.wrap{flex-wrap:wrap}.fila.sb{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.link{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);text-decoration:none;min-height:44px;width:100%;text-align:left;font:inherit;cursor:pointer}
+.link:hover{border-color:#cbbdab}
+.link .lt{display:block;font-size:16px;font-weight:600}
+.link .ls{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ico.g{background:var(--green-soft)}.ico.t{background:var(--teal-soft)}.ico.b{background:var(--beige)}
+.chip{display:inline-block;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+.chip.g{background:var(--green-soft);color:var(--green-ink)}.chip.b{background:var(--beige);color:var(--muted)}.chip.t{background:var(--teal-soft);color:var(--teal-ink)}.chip.r{background:var(--red-soft);color:var(--red)}.chip.a{background:var(--amber-soft);color:var(--amber-ink)}
+.chip.up{font-size:10px;font-weight:700;padding:3px 9px;letter-spacing:.02em}
+label.lb,span.lb{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.in{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:16px;color:var(--ink)}
+.in:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+textarea.in{padding:10px 12px;min-height:64px;resize:vertical}
+.in[readonly]{background:var(--bg);color:var(--muted)}
+.ayuda{margin:5px 2px 0;font-size:12px;color:var(--muted);line-height:17px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{min-height:48px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:15px;font-weight:600;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 14px}
+.btn.out{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+.btn.sutil{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn.peligro{background:transparent;border:1px solid #d8b4ab;color:var(--red)}
+.btn.chico{min-height:40px;font-size:14px;width:auto;padding:0 16px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-mini{min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:var(--teal);cursor:pointer;white-space:nowrap}
+.seg{display:grid;gap:4px;background:var(--beige);border-radius:10px;padding:4px}
+.seg button{min-height:40px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:14px;font-weight:500;cursor:pointer}
+.seg button.on{background:var(--green);color:#fff;font-weight:600}
+.nota{background:var(--beige);border-radius:12px;padding:13px 14px;font-size:13px;line-height:19px;display:flex;gap:10px;align-items:flex-start}
+.nota svg{flex-shrink:0;margin-top:1px}
+.alerta{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:11px 13px;font-size:12px;line-height:17px;display:flex;gap:9px;align-items:flex-start}
+.alerta svg{flex-shrink:0;margin-top:1px}
+.error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:11px 13px;font-size:13px;line-height:18px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
+.tile .l{font-size:11px;color:var(--muted);line-height:14px}
+.tile .v{font-size:19px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.tile .u{font-size:11px;font-weight:500;color:var(--muted)}
+.tile .s{font-size:10px;color:var(--muted);margin-top:2px;line-height:13px}
+.caja{background:var(--bg);border-radius:9px;padding:9px 11px}
+.caja.verde{background:var(--green-soft2);color:var(--green-ink)}
+.caja .l{display:block;font-size:10px;color:var(--muted)}
+.caja.verde .l{color:var(--green-ink)}
+.caja .v{display:block;font-size:15px;font-weight:600;margin-top:1px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+.item:first-child{border-top:0}
+.reg{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:6px 8px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.reg .f{font-size:11px;color:var(--muted)}
+.reg .n{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reg .v{font-size:13px;font-weight:600;text-align:right}
+.reg .d{grid-column:1/-1;font-size:11px;color:var(--muted);margin-top:-3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vacio{padding:24px 8px;text-align:center;color:var(--muted);font-size:13px}
+.res{border-top:1px solid var(--line);padding-top:12px}
+.res .num{font-size:30px;font-weight:700}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:6}
+nav.tabs .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 2px calc(10px + env(safe-area-inset-bottom))}
+nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);min-height:44px;justify-content:center;cursor:pointer;padding:0}
+nav.tabs .bar{width:22px;height:3px;border-radius:999px;display:block}
+nav.tabs button.on{color:var(--green)}
+nav.tabs button.on .bar{background:var(--green)}
+nav.tabs .t{font-size:10px;font-weight:500;white-space:nowrap}
+nav.tabs button.on .t{font-weight:600}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:calc(100vw - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.toast.err{background:var(--red)}
+.alarma{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--orange);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;justify-content:center;font-weight:600}
+.alarma button{background:#fff;color:var(--orange);border:0;border-radius:9px;min-height:42px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer}
+.ingreso{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:24px 20px;max-width:440px;margin:0 auto}
+.punto{width:8px;height:8px;border-radius:999px;background:var(--green);display:inline-block}
+.cargando{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px 0;color:var(--muted);font-size:14px}
+.giro{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:g 0.8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.sel{min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;color:var(--ink);width:100%}
+.lbs{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chips button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:600;color:var(--teal);cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tabla{width:100%;border-collapse:collapse;font-size:12px}
+.tabla th{font-size:10px;font-weight:600;color:var(--muted);text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+.tabla td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabla .r{text-align:right}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.leyenda span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.sw{width:11px;height:11px;border-radius:2px;display:block}
+.ln{width:14px;height:2px;display:block}
+.lnd{width:14px;height:0;border-top:2px dashed var(--green);display:block}
+@media (min-width:600px){main{padding-top:20px}}
+/* Celular recordado y registros guardados en el celular */
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:19px;cursor:pointer;min-height:44px;padding-top:2px}
+.chk input{width:22px;height:22px;margin:0;flex-shrink:0;accent-color:var(--green)}
+.banda{display:flex;gap:10px;align-items:center;border-radius:10px;padding:10px 12px;font-size:12px;line-height:17px}
+.banda.a{background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--ink)}
+.banda.r{background:var(--red-soft);color:var(--red)}
+.banda.b{background:var(--beige);color:var(--ink)}
+.banda svg{flex-shrink:0}
+.banda .btn-mini{margin-left:auto}
+.bandas{display:flex;flex-direction:column;gap:8px}
+.bandas:empty{display:none}
+/* ---- Avance de actividades: piezas propias, con las mismas variables ---- */
+.top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.rojo{color:var(--red)}
+.bar{height:8px;border-radius:999px;background:#e7dfd4;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:#5e5048}
+.gt-eje,.gt-pie{position:relative;height:16px}
+.gt-eje span,.gt-pie span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;color:var(--muted2);white-space:nowrap}
+.gt-pie span{font-weight:600;color:var(--ink)}
+.gt-fila{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0 12px;font:inherit;color:var(--ink);cursor:pointer}
+.gt-fila.primera{border-top:0}
+.gt-top{display:flex;align-items:flex-start;gap:8px}
+.gt-t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:19px}
+.gt-p{font-size:15px;font-weight:700;white-space:nowrap}
+.gt-sub{display:block;font-size:12px;color:var(--muted);margin:2px 0 8px;line-height:16px}
+.gt-pista{position:relative;display:block;height:14px}
+.gt-pista::before{content:'';position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:#efe8df}
+.gt-bar{position:absolute;top:0;height:14px;border-radius:4px;background:#e4dacd;overflow:hidden}
+.gt-bar>i{display:block;height:100%;background:#5e5048}
+.gt-bar.espera{background:repeating-linear-gradient(135deg,#efe8df 0 4px,#e4dacd 4px 8px)}
+.gt-hoy{position:absolute;top:-5px;bottom:-5px;border-left:1.5px solid var(--ink);z-index:1}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;background:var(--beige);font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0}
+.grupo{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 0 4px;border-top:1px solid var(--line)}
+.grupo.primera{border-top:0;padding-top:2px}
+.grupo b{font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--green-soft);color:var(--green-ink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0}
+.pp{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.pp:first-child{border-top:0}
+.pp .n{display:block;font-size:15px;font-weight:600}
+.pp .c{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.buscar{position:relative}
+.buscar svg{position:absolute;left:13px;top:13px;pointer-events:none}
+.buscar .in{padding-left:42px}
+.act-t{display:block;width:100%;padding:0;border:0;background:none;font:inherit;font-size:17px;font-weight:600;line-height:22px;color:var(--ink);text-align:left;cursor:pointer}
+.pct{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:56px;font-weight:700;line-height:1}
+.pct small{font-size:22px;font-weight:600;color:var(--muted)}
+input[type=range]{width:100%;height:44px;accent-color:var(--green);margin:0}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.stepper button{width:48px;height:46px;border:0;background:none;font-size:22px;color:var(--teal);cursor:pointer}
+.stepper b{min-width:44px;text-align:center;font-size:18px}
+.cal{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px}
+.cal-cab{display:flex;align-items:center;justify-content:space-between}
+.cal-cab b{font-size:15px;text-transform:capitalize}
+.cal-cab button{width:44px;height:40px;border:0;background:none;font-size:22px;color:var(--teal);cursor:pointer;border-radius:8px}
+.cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal-sem span{font-size:11px;font-weight:600;color:var(--muted2);padding:4px 0}
+.cal-dias button,.cal-dias span{height:40px;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;border-radius:8px}
+.cal-dias button.hoy{box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600}
+.cal-dias button.en{background:var(--green-soft);border-radius:0}
+.cal-dias button.ini,.cal-dias button.fin{background:var(--green);color:#fff;font-weight:600}
+.cal-dias button.pasado{color:#b5a898}
+.fechas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fechas div{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff}
+.fechas div.activo{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.fechas .l{display:block;font-size:11px;color:var(--muted)}
+.fechas .v{display:block;font-size:15px;font-weight:600;margin-top:1px}
+.fondo{position:fixed;inset:0;background:rgba(42,36,32,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.modal{background:var(--card);border-radius:14px;padding:20px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;margin-bottom:env(safe-area-inset-bottom)}
+@media (min-width:600px){.fondo{align-items:center}}
+.clave{font-size:32px;font-weight:700;letter-spacing:.12em;text-align:center;background:var(--bg);border-radius:10px;padding:12px}
+.demo{background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:10px;padding:10px 12px;font-size:12px;line-height:17px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#506746">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avance">
+<script src="config.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="aviso" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+/* ==================================================================
+   AVANCE DE ACTIVIDADES · ARTESA — app del celular
+   · Instalada desde GitHub Pages abre sin internet y habla con el
+     servidor de Apps Script por fetch (enlace en config.js).
+   · El celular queda recordado: no vuelve a pedir la contraseña.
+   · Cada avance se guarda primero en el celular y se envía a la hoja
+     «AVANCE DE ACTIVIDADES» cuando hay internet, sin repetirse; con la
+     app cerrada lo envía el service worker.
+   ================================================================== */
+const NOMBRE_PROGRAMA = 'Avance de Actividades';
+const NOMBRE_CORTO = 'Avance de actividades';
+const NOMBRE_HOJA = 'AVANCE DE ACTIVIDADES';
+const VERSION_APP = '2026-12-21';
+const EN_GOOGLE = !!(window.google && google.script && google.script.run);
+const URL_SERVICIO = String(window.AVANCE_SERVICIO || '').trim();
+const SERVICIO_LISTO = EN_GOOGLE || /^https:\/\/script\.google(usercontent)?\.com\/.+|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(URL_SERVICIO);
+const LOGO_OSCURO = 'data:image/png;base64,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';
+const LOGO_CLARO = 'data:image/png;base64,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';
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const DIA_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+/* ---------------- Estado de la página ---------------- */
+const S = {
+  sesion: '', u: null, equipo: null, debeCambiar: false,
+  base: null, d: null, cola: [], enviados: [], descargado: '', enLinea: navigator.onLine !== false,
+  vista: 'ingreso', p: {}, pila: [], tab: '', f: {}, ocupado: false
+};
+const admin = () => S.u && S.u.rol === 'administrador';
+
+/* ---------------- Guardado en el celular ----------------
+   IndexedDB «artesa-avance»: kv (equipo, usuario, sesión, datos de la hoja…),
+   cola (avances que faltan por enviar) y enviados (ya en la hoja, pero todavía
+   no vueltos a descargar). El service worker usa la misma base para enviar la
+   cola en segundo plano. */
+const Local = {
+  db: null, mem: {},
+  abrir() {
+    if (window.__DEMO) return Promise.resolve(null);
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise(res => {
+      try {
+        const rq = indexedDB.open('artesa-avance', 1);
+        rq.onupgradeneeded = () => {
+          const db = rq.result;
+          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+          if (!db.objectStoreNames.contains('cola')) db.createObjectStore('cola', { keyPath: 'cola_id' });
+          if (!db.objectStoreNames.contains('enviados')) db.createObjectStore('enviados', { keyPath: 'cola_id' });
+        };
+        rq.onsuccess = () => { this.db = rq.result; res(this.db); };
+        rq.onerror = () => res(null);
+        rq.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+  },
+  async tx(store, modo, fn) {
+    const db = await this.abrir();
+    if (!db) return this.respaldo(store, modo, fn);
+    return new Promise((res, rej) => {
+      let salida;
+      const t = db.transaction(store, modo);
+      const r = fn(t.objectStore(store));
+      if (r) r.onsuccess = () => { salida = r.result; };
+      t.oncomplete = () => res(salida);
+      t.onerror = () => rej(t.error || new Error('No se pudo guardar en el celular.'));
+      t.onabort = () => rej(t.error || new Error('No se pudo guardar en el celular.'));
+    });
+  },
+  // Sin IndexedDB (muy raro): localStorage, para no perder la cola. En la vista previa, solo memoria.
+  respaldo(store, modo, fn) {
+    const k = 'avance.idb.' + store;
+    let obj = {};
+    if (window.__DEMO) obj = this.mem[k] || {};
+    else { try { obj = JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { obj = {}; } }
+    const st = {
+      get: key => ({ result: obj[key] }), put: (v, key) => { obj[key === undefined ? v.cola_id : key] = v; return {}; },
+      delete: key => { delete obj[key]; return {}; }, getAll: () => ({ result: Object.keys(obj).map(x => obj[x]) }), clear: () => { obj = {}; return {}; }
+    };
+    const r = fn(st);
+    if (modo === 'readwrite') {
+      if (window.__DEMO) this.mem[k] = obj;
+      else { try { localStorage.setItem(k, JSON.stringify(obj)); } catch (e) { return Promise.reject(new Error('El celular no tiene espacio para guardar.')); } }
+    }
+    return Promise.resolve(r ? r.result : undefined);
+  },
+  get(k) { return this.tx('kv', 'readonly', st => st.get(k)); },
+  set(k, v) { return this.tx('kv', 'readwrite', st => st.put(v, k)); },
+  del(k) { return this.tx('kv', 'readwrite', st => st.delete(k)); },
+  todos(store) { return this.tx(store, 'readonly', st => st.getAll()).then(a => (a || []).sort((x, y) => (x.orden || 0) - (y.orden || 0))); },
+  poner(store, v) { return this.tx(store, 'readwrite', st => st.put(v)); },
+  quitar(store, id) { return this.tx(store, 'readwrite', st => st.delete(id)); },
+  vaciar(store) { return this.tx(store, 'readwrite', st => st.clear()); }
+};
+// Sesión sin «Recordar este celular» (12 horas).
+const Guardado = {
+  leer() { if (window.__DEMO) return null; try { const t = localStorage.getItem('avance.sesion'); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
+  poner(v) { if (window.__DEMO) return; try { localStorage.setItem('avance.sesion', JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } },
+  quitar() { try { localStorage.removeItem('avance.sesion'); } catch (e) { /* sin almacenamiento */ } }
+};
+
+/* ---------------- Servidor ---------------- */
+function sinRed(msg) { const e = new Error(msg || 'Sin conexión a internet.'); e.sinRed = true; return e; }
+/** Una llamada al servidor, por google.script.run o por fetch. Devuelve el JSON ya leído. */
+function llamar(carga) {
+  if (EN_GOOGLE) {
+    return new Promise((res, rej) => {
+      google.script.run
+        .withSuccessHandler(t => { try { res(typeof t === 'string' ? JSON.parse(t) : t); } catch (e) { rej(new Error('Respuesta no válida del servidor.')); } })
+        .withFailureHandler(e => {
+          const m = e && e.message ? e.message : '';
+          rej(/network|conex|failed|internet/i.test(m) || navigator.onLine === false ? sinRed('Sin conexión con el servidor.') : new Error(m || 'No se pudo conectar con el servidor.'));
+        })
+        .api(JSON.stringify(carga));
+    });
+  }
+  if (!SERVICIO_LISTO) return Promise.reject(new Error('Falta el enlace del servicio en config.js (el enlace de Apps Script que termina en /exec).'));
+  if (navigator.onLine === false) return Promise.reject(sinRed());
+  const ctl = window.AbortController ? new AbortController() : null;
+  const reloj = setTimeout(() => { if (ctl) ctl.abort(); }, 40000);
+  return fetch(URL_SERVICIO, {
+    method: 'POST', redirect: 'follow', cache: 'no-store', signal: ctl ? ctl.signal : undefined,
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(carga)
+  }).then(r => {
+    if (!r.ok) throw new Error('El servidor respondió ' + r.status + '.');
+    return r.text();
+  }).then(t => {
+    try { return JSON.parse(t); } catch (e) { throw new Error('Respuesta no válida del servidor. Revise el enlace de config.js.'); }
+  }).catch(e => {
+    if (e && (e.sinRed || e.name === 'AbortError' || e instanceof TypeError)) throw sinRed(e.name === 'AbortError' ? 'El servidor tardó demasiado. Se intentará de nuevo.' : 'Sin conexión con el servidor.');
+    throw e;
+  }).finally(() => clearTimeout(reloj));
+}
+/** Llama una acción. Si la sesión venció y el celular está recordado, entra solo y repite. */
+async function api(accion, datos, reintento) {
+  const carga = Object.assign({ accion: accion, sesion: S.sesion || '', agente: navigator.userAgent.slice(0, 120) }, datos || {});
+  let r;
+  try { r = await llamar(carga); }
+  catch (e) { if (e.sinRed) marcarRed(false); throw e; }
+  marcarRed(true);
+  if (!r.ok) {
+    if (r.codigo === 'EQUIPO') { setTimeout(() => equipoRechazado(r.error), 0); throw new Error(r.error); }
+    if (r.codigo === 'CAMBIAR_CLAVE') { S.debeCambiar = true; Local.set('debeCambiar', true); setTimeout(render, 0); throw new Error(r.error); }
+    if (r.codigo === 'SESION' && accion !== 'autenticar' && accion !== 'entrarConEquipo') {
+      if (S.equipo && !reintento) { await renovarSesion(); return api(accion, datos, true); }
+      setTimeout(() => cerrarLocal('La sesión terminó. Entre de nuevo.'), 0);
+    }
+    throw new Error(r.error || 'Error del servidor.');
+  }
+  return r;
+}
+/** Abre sesión con la llave del celular (sin contraseña). Una sola a la vez. */
+let promesaSesion = null;
+function renovarSesion() {
+  if (!S.equipo) return Promise.reject(new Error('Inicie sesión.'));
+  if (promesaSesion) return promesaSesion;
+  promesaSesion = llamar({ accion: 'entrarConEquipo', dispositivo: S.equipo.id, llave: S.equipo.llave, agente: navigator.userAgent.slice(0, 120) })
+    .then(r => {
+      marcarRed(true);
+      if (!r.ok) { if (r.codigo === 'EQUIPO') equipoRechazado(r.error); throw new Error(r.error || 'No se pudo entrar.'); }
+      S.sesion = r.sesion; S.u = r.usuario; S.debeCambiar = !!r.debeCambiar;
+      Local.set('sesion', S.sesion); Local.set('usuario', S.u); Local.set('debeCambiar', S.debeCambiar);
+      return r;
+    })
+    .catch(e => { if (e.sinRed) marcarRed(false); throw e; })
+    .finally(() => { promesaSesion = null; });
+  return promesaSesion;
+}
+/** El servidor ya no reconoce este celular (lo quitaron o se desactivó el usuario). */
+async function equipoRechazado(msg) {
+  S.equipo = null;
+  await Local.del('equipo'); await Local.del('sesion');
+  cerrarLocal(msg || 'Este celular ya no está autorizado. Inicie sesión de nuevo.');
+}
+function marcarRed(si) {
+  if (S.enLinea === si) return;
+  S.enLinea = si;
+  pintarBanda();
+}
+let tAviso = null;
+function aviso(msg, tipo) {
+  const el = document.getElementById('aviso');
+  el.textContent = msg; el.className = 'toast' + (tipo === 'error' ? ' err' : ''); el.hidden = false;
+  clearTimeout(tAviso); tAviso = setTimeout(() => { el.hidden = true; }, tipo === 'error' ? 6500 : 3600);
+}
+async function conBoton(id, texto, fn) {
+  if (S.ocupado) return;
+  const b = id ? document.getElementById(id) : null;
+  const antes = b ? b.innerHTML : '';
+  S.ocupado = true;
+  if (b) { b.disabled = true; b.textContent = texto || 'Guardando…'; }
+  try { await fn(); }
+  catch (e) { aviso(e.sinRed ? 'Esta acción necesita internet. Conéctese e intente de nuevo.' : (e.message || String(e)), 'error'); if (b && document.body.contains(b)) { b.disabled = false; b.innerHTML = antes; } }
+  finally { S.ocupado = false; }
+}
+/** Cambios del administrador (asignar, usuarios, áreas): necesitan internet y devuelven la hoja al día. */
+async function enLinea(accion, datos) {
+  const r = await api(accion, datos);
+  if (r.actividades) {
+    const copia = Object.assign({}, r); delete copia.ok; delete copia.clave; delete copia.mensaje; delete copia.codigo;
+    S.base = copia; S.descargado = new Date().toISOString();
+    try { await Local.set('datos', S.base); await Local.set('descargado', S.descargado); } catch (e) { /* sigue en memoria */ }
+    recomponer();
+  }
+  return r;
+}
+
+/* ---------------- Datos: hoja + celular ---------------- */
+const clonar = o => JSON.parse(JSON.stringify(o));
+function isoHoraLocal(v) {
+  const d = new Date(v); if (isNaN(d.getTime())) return '';
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d);
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return g('year') + '-' + g('month') + '-' + g('day') + 'T' + (g('hour') === '24' ? '00' : g('hour')) + ':' + g('minute');
+}
+/** El mismo cálculo de estados que hace el servidor (para ver al día lo que aún no llega a la hoja). */
+function calcularEstados(acts, hoy, cfg) {
+  const dd = (a, b) => Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 86400000);
+  acts.forEach(a => {
+    let esp = 0;
+    if (a.inicio && a.fin) { if (hoy >= a.fin) esp = 100; else if (hoy > a.inicio) esp = Math.round(dd(a.inicio, hoy) / Math.max(1, dd(a.inicio, a.fin)) * 100); }
+    a.esperado = esp; a.bloqueo = null;
+    if (a.proyecto) {
+      const antes = acts.filter(b => b !== a && igual(b.proyecto, a.proyecto) && b.prioridad < a.prioridad && b.avance < 100).sort((x, y) => x.prioridad - y.prioridad);
+      if (antes.length) a.bloqueo = { codigo: antes[0].codigo, prioridad: antes[0].prioridad, actividad: antes[0].actividad, responsable: antes[0].responsable };
+    }
+    if (a.avance >= 100) a.estado = 'Terminada';
+    else if (a.bloqueo) a.estado = 'En espera';
+    else if (a.inicio && hoy < a.inicio && a.avance === 0) a.estado = 'Por iniciar';
+    else if (a.fin && hoy > a.fin) a.estado = 'Atrasada';
+    else if (esp - a.avance > cfg.tol) a.estado = 'Atrasada';
+    else a.estado = 'En ejecución';
+    const ref = a.ultimo || a.inicio;
+    a.porActualizar = (a.estado === 'En ejecución' || a.estado === 'Atrasada') && !!ref && dd(ref, hoy) > cfg.dias;
+  });
+}
+/** Pone un avance del celular sobre los datos (para verlo aunque no haya llegado a la hoja). */
+function aplicarRegistro(d, it, pendiente) {
+  if (it.accion !== 'avance') return;
+  const a = d.actividades.find(x => x.codigo === it.codigo);
+  if (!a) return;
+  if (d.avances.some(r => r.id === it.cola_id)) return;
+  const dia = isoHoraLocal(it.hecho_en).slice(0, 10);
+  d.avances.push({ id: it.cola_id, fecha: isoHoraLocal(it.hecho_en), codigo: it.codigo, usuario: it.usuario, nombre: (S.u && S.u.nombre) || it.usuario, antes: a.avance, nuevo: it.avance, obs: it.observacion || '', _pendiente: pendiente });
+  a.avance = it.avance; a.ultimo = dia;
+  if (it.observacion) a.ultObs = it.observacion;
+  a.terminada = it.avance >= 100 ? dia : '';
+  if (pendiente) a._pendiente = true;
+}
+/** d = lo de la hoja + lo enviado que aún no se volvió a descargar + lo pendiente. */
+function recomponer() {
+  if (!S.base) { S.d = null; return; }
+  const d = clonar(S.base);
+  d.hoy = hoyLocal();
+  S.enviados.forEach(it => aplicarRegistro(d, it, false));
+  S.cola.filter(it => it.estado !== 'error').forEach(it => aplicarRegistro(d, it, true));
+  calcularEstados(d.actividades, d.hoy, d.cfg || { tol: 20, dias: 7 });
+  S.d = d;
+}
+async function leerCola() {
+  S.cola = await Local.todos('cola');
+  S.enviados = await Local.todos('enviados');
+}
+function nuevoId(p) { return p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+let ordenCola = 0;
+/** Guarda un avance en el celular y trata de enviarlo enseguida. */
+async function encolar(it) {
+  it.cola_id = it.cola_id || nuevoId('av');
+  it.orden = Date.now() * 1000 + (ordenCola++ % 1000);
+  it.creado = new Date().toISOString();
+  it.hecho_en = it.hecho_en || it.creado;
+  it.usuario = S.u ? S.u.usuario : '';
+  it.estado = 'pendiente'; it.error = ''; it.intentos = 0;
+  await Local.poner('cola', it);
+  S.cola.push(it);
+  recomponer();
+  pedirEnvioFondo();
+  setTimeout(() => Envios.enviar(), 50);
+  return it;
+}
+function pedirEnvioFondo() {
+  try {
+    if (!EN_GOOGLE && navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(r => { if (r.sync) return r.sync.register('avance-enviar'); }).catch(() => {});
+    }
+  } catch (e) { /* sin envío en segundo plano */ }
+}
+const pendientes = () => S.cola.filter(x => igual(x.usuario, S.u && S.u.usuario));
+function textoGuardado(base) {
+  return base + (S.enLinea && SERVICIO_LISTO ? ' · enviando a la hoja…' : ' · quedó en el celular y se enviará cuando haya internet');
+}
+
+/* ---------------- Envío a la hoja ---------------- */
+const Envios = {
+  corriendo: false, ultimo: '',
+  datos(it) { return { cola_id: it.cola_id, accion: it.accion, hecho_en: it.hecho_en, usuario: it.usuario, codigo: it.codigo, avance: it.avance, observacion: it.observacion }; },
+  async enviar(manual) {
+    if (this.corriendo || !S.u || !SERVICIO_LISTO) return;
+    await leerCola();
+    let lista = pendientes().filter(x => manual || x.estado !== 'error');
+    if (!lista.length) { recomponer(); pintarBanda(); return; }
+    if (!S.equipo && !S.sesion) return;
+    this.corriendo = true; pintarBanda();
+    let enviados = 0, errores = 0, falloRed = false;
+    try {
+      while (lista.length) {
+        const lote = lista.slice(0, 20); lista = lista.slice(20);
+        const extra = S.equipo ? { dispositivo: S.equipo.id, llave: S.equipo.llave } : {};
+        const r = await api('sincronizar', Object.assign({ lote: lote.map(it => this.datos(it)) }, extra));
+        for (const res of (r.resultados || [])) {
+          const it = lote.find(x => x.cola_id === res.cola_id); if (!it) continue;
+          if (res.ok) {
+            it.estado = 'enviado'; it.enviado_en = new Date().toISOString();
+            await Local.poner('enviados', it);
+            await Local.quitar('cola', it.cola_id);
+            enviados++;
+          } else {
+            it.estado = 'error'; it.error = res.error || 'No se pudo guardar.'; it.intentos = (it.intentos || 0) + 1;
+            await Local.poner('cola', it);
+            errores++;
+          }
+        }
+      }
+      this.ultimo = new Date().toISOString();
+      Local.set('ultimoEnvio', this.ultimo);
+    } catch (e) {
+      if (e.sinRed) falloRed = true;
+      else if (/Acción desconocida/i.test(e.message || '')) aviso('Falta actualizar el servidor (Código.gs) para recibir los avances del celular.', 'error');
+      else if (manual) aviso(e.message || String(e), 'error');
+    } finally {
+      this.corriendo = false;
+      await leerCola();
+      recomponer();
+      refrescarSiSeguro();
+    }
+    if (enviados) { aviso(enviados === 1 ? 'Se envió 1 avance a la hoja.' : 'Se enviaron ' + enviados + ' avances a la hoja.'); cargarDatos(true); }
+    if (errores) aviso(errores === 1 ? '1 avance no se pudo guardar en la hoja. Revíselo en «Este celular».' : errores + ' avances no se pudieron guardar en la hoja. Revíselos en «Este celular».', 'error');
+    if (manual && falloRed) aviso('Sin conexión: los avances siguen guardados en el celular.', 'error');
+  }
+};
+/** Vuelve a pintar solo donde no hay un formulario a medio llenar. */
+const VISTAS_SEGURAS = { avance: 1, area: 1, persona: 1, actividad: 1, mias: 1, miarea: 1, ajustes: 1, cuenta: 1, usuarios: 1, areas: 1, envios: 1 };
+function refrescarSiSeguro() {
+  if (S.u && S.d && VISTAS_SEGURAS[S.vista] && !document.getElementById('modal').innerHTML && !(document.activeElement && /^(bq|bu)$/.test(document.activeElement.id))) render();
+  else pintarBanda();
+}
+async function cargarDatos(silencio) {
+  if (!silencio && !S.base) { S.d = null; render(); }
+  const desde = new Date().toISOString();
+  try {
+    const r = await api('cargarTodo');
+    delete r.ok;
+    S.base = r; S.descargado = new Date().toISOString();
+    try { await Local.set('datos', r); await Local.set('descargado', S.descargado); } catch (e) { /* sin espacio: sigue en memoria */ }
+    for (const it of S.enviados.filter(x => (x.enviado_en || '') <= desde)) await Local.quitar('enviados', it.cola_id);
+    await leerCola();
+    recomponer();
+    if (silencio) refrescarSiSeguro(); else render();
+    if (pendientes().some(x => x.estado !== 'error')) Envios.enviar();
+  } catch (e) {
+    if (!S.sesion && !S.equipo) return;
+    if (S.debeCambiar) { render(); return; }
+    if (S.base) {
+      if (!silencio) { recomponer(); render(); aviso(e.sinRed ? 'Sin conexión: se muestran los datos descargados el ' + fechaHora(isoHoraLocal(S.descargado)) + '.' : e.message, 'error'); }
+      return;
+    }
+    document.getElementById('app').innerHTML = cascaron({ t: e.sinRed ? 'Sin conexión' : 'No se pudo cargar', h:
+      (e.sinRed ? '<div class="alerta">' + ic('sinred', '#8a6a1f', 18) + '<span>Este celular todavía no tiene las actividades. Ábralo una vez con internet para descargarlas; después funciona sin conexión.</span></div>' : '<div class="error">' + esc(e.message) + '</div>') +
+      '<button class="btn" onclick="cargarDatos()">Reintentar</button>' });
+  }
+}
+function cerrarLocal(msg) {
+  S.sesion = ''; S.u = null; S.d = null; S.base = null; S.pila = []; S.vista = 'ingreso'; S.debeCambiar = false;
+  Guardado.quitar(); cerrarModal();
+  render();
+  if (msg) aviso(msg, 'error');
+}
+async function salir() {
+  await leerCola();
+  const n = pendientes().length;
+  if (n) {
+    aviso((n === 1 ? 'Hay 1 avance' : 'Hay ' + n + ' avances') + ' sin enviar a la hoja. Conéctese a internet y envíelos antes de cerrar sesión.', 'error');
+    ir('envios');
+    return;
+  }
+  conBoton(null, '', async () => {
+    try { if (S.equipo) await api('olvidarEquipo', { dispositivo: S.equipo.id, llave: S.equipo.llave }); } catch (e) { /* igual se cierra en el celular */ }
+    S.equipo = null;
+    for (const k of ['equipo', 'usuario', 'sesion', 'datos', 'descargado', 'ultimoEnvio', 'debeCambiar']) await Local.del(k);
+    await Local.vaciar('enviados');
+    S.ocupado = false;
+    cerrarLocal();
+  });
+}
+
+/* ---------------- Aviso de conexión y envíos ---------------- */
+function bandaHtml() {
+  if (!S.u) return '';
+  const p = pendientes(), e = p.filter(x => x.estado === 'error'), n = p.length - e.length;
+  const N = k => k === 1 ? '1 avance' : k + ' avances';
+  let h = '';
+  if (e.length) h += '<div class="banda r">' + ic('alerta', '#8d2e1e', 18) + '<span>' + (e.length === 1 ? '1 avance no se pudo guardar' : e.length + ' avances no se pudieron guardar') + ' en la hoja.</span><button class="btn-mini" onclick="ir(\'envios\')">Revisar</button></div>';
+  if (n) {
+    if (Envios.corriendo) h += '<div class="banda b"><span class="giro"></span><span>Enviando ' + N(n) + ' a la hoja…</span></div>';
+    else if (!S.enLinea) h += '<div class="banda a">' + ic('sinred', '#7a5a14', 18) + '<span><b>Sin conexión.</b> ' + N(n) + ' guardado' + (n === 1 ? '' : 's') + ' en este celular. Se envían solos cuando vuelva el internet.</span><button class="btn-mini" onclick="ir(\'envios\')">Ver</button></div>';
+    else h += '<div class="banda a">' + ic('enviar', '#7a5a14', 18) + '<span>' + N(n) + ' en este celular, por enviar a la hoja.</span><button class="btn-mini" onclick="Envios.enviar(true)">Enviar</button></div>';
+  } else if (!S.enLinea && S.descargado) {
+    h += '<div class="banda b">' + ic('sinred', '#5e5048', 18) + '<span><b>Sin conexión.</b> Puede registrar avances igual: quedan en el celular. Datos del ' + fechaHora(isoHoraLocal(S.descargado)) + '.</span></div>';
+  }
+  if (!EN_GOOGLE && window.__pedirInstalar && !instalada() && S.vista === inicio()) {
+    h += '<div class="banda b">' + ic('instalar', '#5e5048', 18) + '<span>Instale la app para abrirla desde la pantalla de inicio, sin internet.</span><button class="btn-mini" onclick="instalarApp()">Instalar</button></div>';
+  }
+  return h;
+}
+function pintarBanda() {
+  const el = document.getElementById('banda');
+  if (el) el.innerHTML = bandaHtml();
+  if (S.vista === 'envios' && document.getElementById('estadoEnvios') && !S.ocupado) render();
+}
+/** «Actualizar»: primero envía lo pendiente y luego descarga la hoja. */
+async function actualizarTodo() {
+  if (navigator.onLine === false) { aviso('Sin conexión: se muestran los datos descargados el ' + fechaHora(isoHoraLocal(S.descargado)) + '.', 'error'); return; }
+  await Envios.enviar(true);
+  await cargarDatos(true);
+  if (S.enLinea) aviso('Datos actualizados.');
+}
+const instalada = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+function instalarApp() {
+  const ev = window.__pedirInstalar; if (!ev) return;
+  ev.prompt();
+  (ev.userChoice || Promise.resolve()).then(() => { window.__pedirInstalar = null; render(); });
+}
+
+/* ---------------- Navegación ---------------- */
+function secciones() {
+  return admin()
+    ? [['avance', 'Avance', 'grafico'], ['asignar', 'Asignar', 'mas'], ['mias', 'Mis actividades', 'lista'], ['ajustes', 'Ajustes', 'parametros']]
+    : [['mias', 'Mis actividades', 'lista'], ['miarea', 'Mi área', 'areas'], ['cuenta', 'Mi cuenta', 'usuario']];
+}
+const inicio = () => admin() ? 'avance' : 'mias';
+function ir(v, p) {
+  if (S.ocupado) return;
+  const raiz = secciones().some(t => t[0] === v);
+  if (raiz) { S.pila = []; S.tab = v; } else S.pila.push({ v: S.vista, p: S.p, f: S.f });
+  S.vista = v; S.p = p || {};
+  if (raiz || v === 'registrar' || v === 'usuario' || v === 'areaForm' || v === 'clave') S.f = {};
+  preparar();
+  render();
+  window.scrollTo(0, 0);
+}
+function atras() {
+  if (S.ocupado) return;
+  const x = S.pila.pop();
+  if (x) { S.vista = x.v; S.p = x.p; S.f = x.f || {}; } else { S.vista = inicio(); S.tab = inicio(); S.p = {}; S.f = {}; }
+  render(); window.scrollTo(0, 0);
+}
+function cascaron(r) {
+  const home = S.vista === inicio();
+  const top = home
+    ? '<header class="top"><img class="grande" src="' + LOGO_OSCURO + '" alt="ARTESA"><span class="sep"></span><span class="marca">' + NOMBRE_CORTO + '</span></header>'
+    : '<header class="top"><button class="back" onclick="atras()" aria-label="Regresar">' + ic('atras', '#fff', 22, 2) + '</button><span class="titulo">' + r.t + '</span><img src="' + LOGO_OSCURO + '" alt="ARTESA"></header>';
+  const ts = secciones();
+  const nav = '<nav class="tabs" aria-label="Secciones"><div class="in2" style="grid-template-columns:repeat(' + ts.length + ',minmax(0,1fr))">' + ts.map(t =>
+    '<button class="' + (S.tab === t[0] ? 'on' : '') + '" onclick="ir(\'' + t[0] + '\')"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '><span class="bar"></span>' + ic(t[2]) + '<span class="t">' + t[1] + '</span></button>').join('') + '</div></nav>';
+  return '<div class="shell">' + top + '<main><div id="banda" class="bandas">' + bandaHtml() + '</div>' + r.h + '</main></div>' + nav;
+}
+const VISTAS = {
+  avance: vAvance, area: vArea, persona: vPersona, actividad: vActividad, registrar: vRegistrar, asignar: vAsignar,
+  mias: vMias, miarea: vMiArea, ajustes: vAjustes, cuenta: vCuenta, usuarios: vUsuarios, usuario: vUsuario,
+  areas: vAreas, areaForm: vAreaForm, clave: vClave, envios: vEnvios
+};
+function render() {
+  const app = document.getElementById('app');
+  if (S.vista === 'ingreso' || !S.u || (!S.sesion && !S.equipo)) { app.innerHTML = vIngreso(); return; }
+  if (S.debeCambiar) { app.innerHTML = '<div class="ingreso">' + formClave(true) + '</div>'; return; }
+  if (!S.d) { app.innerHTML = cascaron({ t: 'Cargando', h: '<div class="cargando"><span class="giro"></span>Cargando actividades…</div>' }); return; }
+  if (!S.tab) S.tab = inicio();
+  const foco = document.activeElement && document.activeElement.id && /^(bq|bp|bu)$/.test(document.activeElement.id) ? document.activeElement.id : null;
+  const r = (VISTAS[S.vista] || VISTAS[inicio()])();
+  app.innerHTML = cascaron(r);
+  if (foco) { const el = document.getElementById(foco); if (el) { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { } } }
+}
+function pintar(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+/* ================= Íconos ================= */
+const ICON = {
+  atras: '<path d="M15 5 8 12l7 7"/>',
+  sig: '<path d="m9 5 7 7-7 7"/>',
+  grafico: '<path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="11" width="3.2" height="6"/><rect x="12.6" y="7.5" width="3.2" height="9.5"/><rect x="17.7" y="13.5" width="2.6" height="3.5"/>',
+  mas: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+  lista: '<path d="M9 3.5h6a1 1 0 0 1 1 1v1.5H8V4.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-14a1 1 0 0 0-1-1h-2"/><path d="M9 12h6"/><path d="M9 16h4"/>',
+  parametros: '<path d="M4 7h8"/><path d="M18 7h2"/><circle cx="15" cy="7" r="2.2"/><path d="M4 17h4"/><path d="M14 17h6"/><circle cx="11" cy="17" r="2.2"/>',
+  areas: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  usuario: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  buscar: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  hoja: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16"/><path d="M4 14.5h16"/><path d="M10 9v11.5"/>',
+  candado: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  salir: '<path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 16 6 12l4-4"/><path d="M6 12h9"/>',
+  reloj: '<path d="M12 3.2a8.8 8.8 0 1 1-6.2 2.6"/><path d="M5.8 2.2v3.6h3.6"/><path d="M12 7.5V12l3 1.8"/>',
+  alerta: '<path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4"/><path d="M12 17.2v.3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.4"/>',
+  instalar: '<path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 18v2h16v-2"/>',
+  enviar: '<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1 0 9.5"/><path d="M12 12v8"/><path d="m9 15 3-3 3 3"/>',
+  sinred: '<path d="M2.5 8.5a14 14 0 0 1 19 0"/><path d="M5.5 12a9.5 9.5 0 0 1 13 0"/><path d="M8.7 15.4a5 5 0 0 1 6.6 0"/><path d="M12 19h.01"/><path d="M3 3l18 18"/>',
+  celular: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'
+};
+function ic(n, color, size, sw) {
+  return '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') +
+    '" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>';
+}
+const flecha = () => ic('sig', '#74655a', 18, 2);
+
+
+/* ================= Formatos ================= */
+function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const js = v => esc(JSON.stringify(v));
+const utc = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+const dias = (a, b) => Math.round((utc(b) - utc(a)) / 86400000);
+const sumar = (d, n) => new Date(utc(d) + n * 86400000).toISOString().slice(0, 10);
+const dm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '—';
+const dmy = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '—';
+const diaSem = d => DIA_C[new Date(utc(d)).getUTCDay()];
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const plano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const igual = (a, b) => plano(a) === plano(b);
+const pad = n => String(n).padStart(2, '0');
+function iniciales(n) { const p = String(n || '?').trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
+function primerNombre(n) { return String(n || '').trim().split(/\s+/)[0]; }
+function hoyLocal() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+function fechaHora(v) { return v ? dm(v.slice(0, 10)) + ' ' + v.slice(11, 16) : '—'; }
+
+
+/* ================= Modal ================= */
+function abrirModal(html) { document.getElementById('modal').innerHTML = '<div class="fondo" onclick="if(event.target===this)cerrarModal()"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>'; }
+function cerrarModal() { document.getElementById('modal').innerHTML = ''; }
+
+
+/* ================= Datos de apoyo ================= */
+const acts = () => S.d.actividades;
+const persona = u => (S.d.personas || []).find(p => igual(p.usuario, u)) || (S.d.usuarios || []).find(p => igual(p.usuario, u));
+const ORDEN_EST = { 'Atrasada': 0, 'En ejecución': 1, 'Por iniciar': 2, 'En espera': 3, 'Terminada': 4 };
+function ordenar(ls) { return ls.slice().sort((a, b) => ORDEN_EST[a.estado] - ORDEN_EST[b.estado] || (a.fin || '').localeCompare(b.fin || '') || a.prioridad - b.prioridad); }
+function enCurso(a) { return !(a.estado === 'Terminada' && a.terminada && dias(a.terminada, S.d.hoy) > 30); }
+const promedio = ls => ls.length ? Math.round(ls.reduce((s, a) => s + a.avance, 0) / ls.length) : 0;
+function jefaturas() {
+  return S.d.areas.filter(a => a.activa && a.usuarioResp).map(a => Object.assign({}, persona(a.usuarioResp) || { usuario: a.usuarioResp, nombre: a.responsable }, { areaJefe: a.area })).filter(p => p.nombre);
+}
+function chip(e) { const c = { 'Atrasada': 'r', 'Terminada': 'g' }[e] || 'b'; return '<span class="chip ' + c + ' up">' + esc(String(e).toUpperCase()) + '</span>'; }
+function plazo(a) {
+  const H = S.d.hoy;
+  if (a.estado === 'Terminada') return 'Terminada' + (a.terminada ? ' el ' + dm(a.terminada) : '');
+  if (a.estado === 'En espera') return 'Espera la prioridad ' + a.bloqueo.prioridad;
+  if (a.inicio > H) return 'Empieza el ' + dm(a.inicio);
+  const r = dias(H, a.fin);
+  if (r < 0) return '<span class="rojo">Venció hace ' + plural(-r, 'día', 'días') + '</span>';
+  if (r === 0) return 'Vence hoy';
+  return 'Faltan ' + plural(r, 'día', 'días');
+}
+function barra(a) { return '<div class="bar grow"><i style="width:' + a.avance + '%;' + (a.estado === 'Atrasada' ? 'background:var(--red)' : '') + '"></i></div>'; }
+
+/* ================= Diagrama de barras (Gantt) ================= */
+function rango(items) {
+  let a = S.d.hoy, b = S.d.hoy;
+  items.forEach(x => { if (x.inicio && x.inicio < a) a = x.inicio; if (x.fin && x.fin > b) b = x.fin; });
+  a = sumar(a, -1); b = sumar(b, 2);
+  return { a: a, b: b, n: Math.max(1, dias(a, b)) };
+}
+const pos = (R, d) => Math.max(0, Math.min(100, dias(R.a, d) / R.n * 100));
+function marcas(R) {
+  let m = [];
+  if (R.n > 80) {
+    let d = R.a.slice(0, 8) + '01'; if (d < R.a) d = sumarMes(d);
+    while (d <= R.b) { m.push([d, MES_C[+d.slice(5, 7) - 1]]); d = sumarMes(d); }
+  } else {
+    let d = R.a; const dw = (new Date(utc(d)).getUTCDay() + 6) % 7; d = sumar(d, (7 - dw) % 7);
+    const paso = R.n > 40 ? 14 : 7;
+    while (d <= R.b) { m.push([d, dm(d)]); d = sumar(d, paso); }
+  }
+  while (m.length > 5) m = m.filter((_, i) => i % 2 === 0);
+  return m.filter(x => pos(R, x[0]) > 5 && pos(R, x[0]) < 95);
+}
+function sumarMes(d) { const y = +d.slice(0, 4), mo = +d.slice(5, 7); return mo === 12 ? (y + 1) + '-01-01' : y + '-' + pad(mo + 1) + '-01'; }
+function gantt(filas, R, opciones) {
+  opciones = opciones || {};
+  const xh = pos(R, S.d.hoy).toFixed(1);
+  let h = '<div class="gt-eje" aria-hidden="true">' + marcas(R).map(m => '<span style="left:' + pos(R, m[0]).toFixed(1) + '%">' + m[1] + '</span>').join('') + '</div>';
+  let primera = true;
+  filas.forEach(x => {
+    if (x.grupo !== undefined) { h += '<div class="grupo' + (primera ? ' primera' : '') + '"><b>' + esc(x.grupo) + '</b><span class="small muted">' + x.detalle + '</span></div>'; primera = true; return; }
+    const l = pos(R, x.inicio), r = pos(R, sumar(x.fin, 1)), w = Math.max(1.5, r - l);
+    h += '<button class="gt-fila' + (primera ? ' primera' : '') + '" onclick="' + x.click + '">' +
+      '<span class="gt-top">' + (x.num ? '<span class="num" title="Prioridad">' + x.num + '</span>' : '') + '<span class="gt-t">' + esc(x.t) + '</span><span class="gt-p' + (x.rojo ? ' rojo' : '') + '">' + x.avance + ' %</span></span>' +
+      '<span class="gt-sub">' + x.sub + '</span>' +
+      '<span class="gt-pista"><span class="gt-hoy" style="left:' + xh + '%"></span><span class="gt-bar' + (x.espera ? ' espera' : '') + '" style="left:' + l.toFixed(1) + '%;width:' + w.toFixed(1) + '%" title="' + dmy(x.inicio) + ' al ' + dmy(x.fin) + '"><i style="width:' + x.avance + '%;' + (x.rojo ? 'background:var(--red)' : '') + '"></i></span></span></button>';
+    primera = false;
+  });
+  h += '<div class="gt-pie" aria-hidden="true"><span style="left:' + xh + '%">hoy</span></div>';
+  return h;
+}
+function filaActividad(a, conPersona) {
+  const nd = dias(a.inicio, a.fin) + 1;
+  let sub = (conPersona ? esc(primerNombre(a.responsable)) + ' ' + esc(a.responsable.split(/\s+/).slice(1).join(' ')) + ' · ' : '') + dm(a.inicio) + ' al ' + dm(a.fin) + ' · ' + plural(nd, 'día', 'días');
+  if (a.estado === 'Atrasada') sub += ' · <span class="rojo b">atrasada</span>';
+  else if (a.estado === 'En espera') sub += ' · en espera';
+  else if (a.estado === 'Terminada') sub += ' · terminada';
+  else if (a.estado === 'Por iniciar') sub += ' · por iniciar';
+  return { t: a.actividad, num: a.proyecto ? a.prioridad : '', sub: sub, avance: a.avance, inicio: a.inicio, fin: a.fin, rojo: a.estado === 'Atrasada', espera: a.estado === 'En espera', click: "ir('actividad'," + js({ c: a.codigo }) + ")" };
+}
+function ganttPorProyecto(ls) {
+  const grupos = {};
+  ls.forEach(a => { const k = a.proyecto || ''; (grupos[k] = grupos[k] || []).push(a); });
+  const claves = Object.keys(grupos).sort((x, y) => (x === '') - (y === '') || grupos[x].reduce((m, a) => a.inicio < m ? a.inicio : m, '9').localeCompare(grupos[y].reduce((m, a) => a.inicio < m ? a.inicio : m, '9')));
+  const filas = [];
+  claves.forEach(k => {
+    const g = grupos[k].slice().sort((a, b) => a.prioridad - b.prioridad || a.inicio.localeCompare(b.inicio));
+    if (k) filas.push({ grupo: 'Proyecto: ' + k, detalle: g.filter(a => a.estado === 'Terminada').length + ' de ' + g.length + ' terminadas · ' + promedio(g) + ' %' });
+    else if (claves.length > 1) filas.push({ grupo: 'Otras actividades', detalle: '' });
+    g.forEach(a => filas.push(filaActividad(a, true)));
+  });
+  return gantt(filas, rango(ls));
+}
+
+
+/* ================= Administrador: avance por área ================= */
+function vAvance() {
+  const A = acts().filter(enCurso), H = S.d.hoy;
+  const at = A.filter(a => a.estado === 'Atrasada');
+  const curso = A.filter(a => a.estado !== 'Terminada');
+  const d = new Date(utc(H));
+  let h = '<div><h1 style="font-size:26px">Hola, ' + esc(primerNombre(S.u.nombre)) + '</h1><p class="small muted" style="margin-top:4px">Avance de actividades al ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + '</p></div>';
+  h += '<div class="tiles">' +
+    '<div class="tile"><div class="l">Avance general</div><div class="v">' + promedio(A) + '<span class="u"> %</span></div></div>' +
+    '<div class="tile"><div class="l">En curso</div><div class="v">' + curso.length + '</div></div>' +
+    '<div class="tile"><div class="l">Atrasadas</div><div class="v' + (at.length ? ' rojo' : '') + '">' + at.length + '</div></div></div>';
+  h += '<div class="buscar">' + ic('buscar', '#74655a', 20) + '<input class="in" id="bq" type="search" placeholder="Buscar a una persona o actividad" value="' + esc(S.f.bq || '') + '" oninput="S.f.bq=this.value;pintar(\'bres\',resultados())" aria-label="Buscar"></div><div id="bres">' + resultados() + '</div>';
+  const areas = S.d.areas.filter(a => a.activa);
+  const con = [], sin = [];
+  areas.forEach(ar => {
+    const ls = A.filter(a => igual(a.area, ar.area));
+    if (!ls.length) { sin.push(ar.area); return; }
+    const ini = ls.reduce((m, a) => a.inicio < m ? a.inicio : m, '9'), fin = ls.reduce((m, a) => a.fin > m ? a.fin : m, '');
+    const n = ls.filter(a => a.estado === 'Atrasada').length;
+    con.push({ t: ar.area, sub: (ar.responsable ? esc(ar.responsable) + ' · ' : '') + dm(ini) + ' al ' + dm(fin) + ' · ' + plural(ls.length, 'actividad', 'actividades') + (n ? ' · <span class="rojo b">' + plural(n, 'atrasada', 'atrasadas') + '</span>' : ''), avance: promedio(ls), inicio: ini, fin: fin, rojo: n > 0, click: "ir('area'," + js({ a: ar.area }) + ")" });
+  });
+  h += '<section class="card" style="padding:14px 14px 10px;gap:6px"><div class="fila sb"><h2>Avance por área</h2><span class="xs muted">Toque un área</span></div>' +
+    (con.length ? gantt(con, rango(con)) : '<div class="vacio">Todavía no hay actividades. Empiece en «Asignar».</div>') +
+    (sin.length ? '<p class="xs muted" style="border-top:1px solid var(--line);padding-top:8px">Sin actividades: ' + sin.map(esc).join(', ') + '</p>' : '') + '</section>';
+  if (at.length) {
+    h += '<section class="card" style="padding:14px 14px 6px;gap:0"><h2 style="margin-bottom:4px">Atrasadas</h2>' +
+      at.sort((a, b) => (b.esperado - b.avance) - (a.esperado - a.avance)).map(a => '<button class="pp" onclick="ir(\'actividad\',' + js({ c: a.codigo }) + ')"><span class="av" style="background:var(--red-soft);color:var(--red)">' + iniciales(a.responsable) + '</span><span class="grow"><span class="n">' + esc(a.actividad) + '</span><span class="c">' + esc(a.responsable) + ' · ' + esc(a.area) + ' · lleva ' + a.avance + ' %, debería ' + a.esperado + ' %</span></span>' + flecha() + '</button>').join('') + '</section>';
+  }
+  h += '<button class="btn sutil" id="bAct" onclick="conBoton(\'bAct\',\'Actualizando…\',()=>actualizarTodo())">' + ic('reloj', '#5e5048', 20) + 'Actualizar</button>';
+  return { h: h };
+}
+function resultados() {
+  const q = plano(S.f.bq);
+  if (q.length < 2) return '';
+  const ps = (S.d.personas || []).filter(p => plano(p.nombre).includes(q) || plano(p.cargo).includes(q)).slice(0, 6);
+  const as = acts().filter(a => plano(a.actividad).includes(q) || plano(a.proyecto).includes(q)).slice(0, 5);
+  if (!ps.length && !as.length) return '<p class="small muted center" style="padding:6px">Sin resultados para «' + esc(S.f.bq) + '».</p>';
+  return '<section class="card" style="padding:4px 14px;gap:0">' +
+    ps.map(p => { const n = acts().filter(a => igual(a.usuario, p.usuario)).length; return '<button class="pp" onclick="ir(\'persona\',' + js({ u: p.usuario }) + ')"><span class="av">' + iniciales(p.nombre) + '</span><span class="grow"><span class="n">' + esc(p.nombre) + '</span><span class="c">' + esc(p.cargo || '') + ' · ' + esc(p.area) + ' · ' + plural(n, 'actividad', 'actividades') + '</span></span>' + flecha() + '</button>'; }).join('') +
+    as.map(a => '<button class="pp" onclick="ir(\'actividad\',' + js({ c: a.codigo }) + ')"><span class="av" style="background:var(--beige);color:var(--muted)">' + ic('lista', '#5e5048', 18) + '</span><span class="grow"><span class="n">' + esc(a.actividad) + '</span><span class="c">' + esc(a.responsable) + ' · ' + a.avance + ' %</span></span>' + flecha() + '</button>').join('') + '</section>';
+}
+function vArea() {
+  const ar = S.d.areas.find(a => igual(a.area, S.p.a)) || { area: S.p.a, responsable: '' };
+  const ls = acts().filter(a => igual(a.area, ar.area) && enCurso(a));
+  let h = '<div><h1>' + esc(ar.area) + '</h1><p class="small muted" style="margin-top:4px">' + (ar.responsable ? 'Responsable: ' + esc(ar.responsable) + ' · ' : '') + plural(ls.length, 'actividad', 'actividades') + ' · avance ' + promedio(ls) + ' %</p></div>';
+  h += ls.length ? '<section class="card" style="padding:14px 14px 10px;gap:6px">' + ganttPorProyecto(ls) + '</section>' : '<div class="vacio">Esta área no tiene actividades en curso.</div>';
+  if (admin()) h += '<button class="btn out" onclick="nuevaPara(' + js(ar.usuarioResp || '') + ')">' + ic('mas', '#235f70', 20) + 'Asignar una actividad a esta área</button>';
+  return { t: esc(ar.area), h: h };
+}
+function vPersona() {
+  const p = persona(S.p.u) || { nombre: S.p.u, area: '', cargo: '' };
+  const ls = acts().filter(a => igual(a.usuario, S.p.u) && enCurso(a));
+  let h = '<div class="fila"><span class="av" style="width:48px;height:48px;font-size:16px">' + iniciales(p.nombre) + '</span><div class="grow"><h1 style="font-size:20px">' + esc(p.nombre) + '</h1><p class="small muted">' + esc(p.cargo || '') + ' · ' + esc(p.area) + '</p></div></div>';
+  h += ls.length ? '<section class="card" style="padding:14px 14px 10px;gap:6px">' + gantt(ordenar(ls).map(a => filaActividad(a, false)), rango(ls)) + '</section>' : '<div class="vacio">No tiene actividades en curso.</div>';
+  if (admin()) h += '<button class="btn out" onclick="nuevaPara(' + js(p.usuario) + ')">' + ic('mas', '#235f70', 20) + 'Asignarle una actividad</button>';
+  return { t: esc(primerNombre(p.nombre)), h: h };
+}
+
+/* ================= Detalle de una actividad ================= */
+function vActividad() {
+  const a = acts().find(x => x.codigo === S.p.c);
+  if (!a) return { t: 'Actividad', h: '<div class="vacio">No se encontró la actividad.</div>' };
+  const mia = igual(a.usuario, S.u.usuario);
+  let h = '<div class="fila wrap" style="gap:6px">' + chip(a.estado) + (a.proyecto ? '<span class="chip b">' + esc(a.proyecto) + ' · prioridad ' + a.prioridad + '</span>' : '<span class="chip b">Prioridad ' + a.prioridad + '</span>') + '</div>' +
+    '<div><h1 style="font-size:21px;line-height:26px">' + esc(a.actividad) + '</h1>' + (a.detalle ? '<p class="muted" style="font-size:14px;line-height:20px;margin-top:6px">' + esc(a.detalle) + '</p>' : '') + '</div>';
+  h += '<section class="card"><div class="fila"><span class="av">' + iniciales(a.responsable) + '</span><div class="grow"><b>' + esc(a.responsable) + '</b><p class="small muted">' + esc(a.area) + ' · asignada por ' + esc(a.asignadoPor) + '</p></div></div>' +
+    '<div class="fila" style="align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:700' + (a.estado === 'Atrasada' ? ';color:var(--red)' : '') + '">' + a.avance + '</span><span class="muted">%</span>' +
+    (a.estado !== 'Terminada' && a.estado !== 'En espera' && a.inicio <= S.d.hoy ? '<span class="small muted" style="margin-left:auto">Debería llevar ' + a.esperado + ' %</span>' : '') + '</div>' +
+    '<div class="fila">' + barra(a) + '</div>' +
+    '<div class="g2"><div class="caja"><span class="l">Inicio</span><span class="v">' + diaSem(a.inicio) + ' ' + dmy(a.inicio) + '</span></div><div class="caja"><span class="l">Fin</span><span class="v">' + diaSem(a.fin) + ' ' + dmy(a.fin) + '</span></div></div>' +
+    '<p class="small muted">' + plazo(a) + '</p></section>';
+  if (a.bloqueo) h += '<div class="alerta">' + ic('alerta', '#8a6a1f', 18) + '<span>Empieza cuando se termine la prioridad ' + a.bloqueo.prioridad + ' del proyecto: «' + esc(a.bloqueo.actividad) + '» (' + esc(a.bloqueo.responsable) + ').</span></div>';
+  if ((mia || admin()) && !a.bloqueo && a.estado !== 'Terminada') h += '<button class="btn" onclick="ir(\'registrar\',' + js({ c: a.codigo }) + ')">Registrar avance</button>';
+  const regs = S.d.avances.filter(r => r.codigo === a.codigo).sort((x, y) => y.fecha.localeCompare(x.fecha));
+  h += '<section><h2 style="margin-bottom:8px">Avances registrados</h2><div class="card" style="padding:2px 14px 4px;gap:0">' +
+    (regs.length ? regs.map((r, i) => '<div class="reg"' + (i ? '' : ' style="border-top:0"') + '><span class="f">' + fechaHora(r.fecha) + '</span><span class="n">' + esc(r.nombre) + '</span><span class="v">' + r.antes + ' → ' + r.nuevo + ' %' + (r._pendiente ? ' <span class="chip a up">POR ENVIAR</span>' : '') + '</span>' + (r.obs ? '<span class="d" style="color:var(--ink);font-size:12px;line-height:17px">' + esc(r.obs) + '</span>' : '') + '</div>').join('')
+      : '<div class="vacio">Todavía no hay avances.</div>') + '</div></section>';
+  if (admin()) h += '<div class="g2"><button class="btn out chico" style="width:100%" onclick="editar(' + js(a.codigo) + ')">Editar</button><button class="btn peligro chico" style="width:100%" onclick="pedirAnular(' + js(a.codigo) + ')">Anular</button></div>';
+  return { t: 'Actividad', h: h };
+}
+function pedirAnular(c) {
+  abrirModal('<h2>Anular la actividad</h2><p class="small muted">Deja de contar en el avance. Queda guardada en la hoja con el motivo.</p><div><label class="lb" for="mot">Motivo</label><textarea class="in" id="mot" placeholder="Por ejemplo: se asignó dos veces"></textarea></div>' +
+    '<button class="btn" style="background:var(--red)" id="bAnu" onclick="anular(' + js(c) + ')">Anular actividad</button><button class="btn sutil" onclick="cerrarModal()">Cancelar</button>');
+}
+function anular(c) {
+  const m = document.getElementById('mot').value.trim();
+  if (!m) { aviso('Escriba el motivo.', 'error'); return; }
+  conBoton('bAnu', 'Anulando…', async () => { await enLinea('editarActividad', { codigo: c, datos: { anular: true, motivo: m } }); cerrarModal(); aviso('Actividad anulada.'); atras(); });
+}
+
+/* ================= Registrar avance ================= */
+function vRegistrar() {
+  const a = acts().find(x => x.codigo === S.p.c);
+  if (!a) return { t: 'Registrar avance', h: '<div class="vacio">No se encontró la actividad.</div>' };
+  if (S.f.valor === undefined) S.f.valor = a.avance;
+  let h = '<div><p class="small muted">' + (a.proyecto ? esc(a.proyecto) + ' · prioridad ' + a.prioridad : esc(a.area)) + '</p><h1 style="font-size:20px;line-height:25px;margin-top:2px">' + esc(a.actividad) + '</h1>' +
+    '<p class="small muted" style="margin-top:4px">Lleva ' + a.avance + ' % · ' + plazo(a) + '</p></div>';
+  h += '<section class="card" style="gap:14px"><p class="b center">¿Cuánto lleva ahora?</p><div class="pct"><span id="pv">' + S.f.valor + '</span><small>%</small></div>' +
+    '<input type="range" id="rng" min="0" max="100" step="5" value="' + S.f.valor + '" oninput="ponerPct(this.value)" aria-label="Avance en porcentaje">' +
+    '<div class="seg" id="segPct" role="group" aria-label="Avance rápido" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + botonesPct() + '</div>' +
+    '<p class="small rojo center" id="baja"' + (S.f.valor < a.avance ? '' : ' hidden') + '>El avance baja: explique por qué en la observación.</p>' +
+    '<div><label class="lb" for="obs">Observación (opcional)</label><textarea class="in" id="obs" placeholder="¿Qué se hizo? ¿Algún problema?" oninput="S.f.obs=this.value">' + esc(S.f.obs || '') + '</textarea></div>' +
+    '<button class="btn" id="bReg" onclick="guardarAvance(' + js(a.codigo) + ')">Guardar avance</button></section>' +
+    '<p class="small muted" style="line-height:18px">Queda registrado con su nombre, la fecha y la hora. Al llegar a 100 % la actividad queda terminada' + (a.proyecto ? ' y se habilita el siguiente paso del proyecto' : '') + '.</p>';
+  return { t: 'Registrar avance', h: h };
+}
+function botonesPct() { return [25, 50, 75, 100].map(v => '<button class="' + (+S.f.valor === v ? 'on' : '') + '" onclick="ponerPct(' + v + ')">' + (v === 100 ? 'Terminada' : v + ' %') + '</button>').join(''); }
+function ponerPct(v) {
+  S.f.valor = +v;
+  const a = acts().find(x => x.codigo === S.p.c);
+  pintar('pv', String(S.f.valor));
+  const r = document.getElementById('rng'); if (r && +r.value !== S.f.valor) r.value = S.f.valor;
+  pintar('segPct', botonesPct());
+  const b = document.getElementById('baja'); if (b) b.hidden = !(a && S.f.valor < a.avance);
+}
+function guardarAvance(c) {
+  const obs = (document.getElementById('obs').value || '').trim();
+  const a0 = acts().find(x => x.codigo === c);
+  if (!a0) { aviso('No se encontró la actividad.', 'error'); return; }
+  if (S.f.valor === a0.avance && !obs) { aviso('El avance es el mismo: cambie el porcentaje o escriba una observación.', 'error'); return; }
+  if (S.f.valor < a0.avance && !obs) { aviso('Si el avance baja, escriba en la observación por qué.', 'error'); return; }
+  conBoton('bReg', 'Guardando…', async () => {
+    await encolar({ accion: 'avance', codigo: c, avance: S.f.valor, observacion: obs, actividad: a0.actividad });
+    const a = acts().find(x => x.codigo === c);
+    aviso(textoGuardado(a && a.estado === 'Terminada' ? '¡Listo! Actividad terminada' : 'Se guardó: ' + S.f.valor + ' %'));
+    S.ocupado = false;
+    atras();
+  });
+}
+
+/* ================= Mis actividades ================= */
+function tarjeta(a) {
+  let h = '<section class="card" style="gap:10px">' +
+    '<div class="fila sb" style="gap:8px"><span class="small muted">' + (a.proyecto ? esc(a.proyecto) + ' · prioridad ' + a.prioridad : 'Prioridad ' + a.prioridad) + '</span><span class="fila" style="gap:6px">' + (a._pendiente ? '<span class="chip a up">POR ENVIAR</span>' : '') + chip(a.estado) + '</span></div>' +
+    '<button class="act-t" onclick="ir(\'actividad\',' + js({ c: a.codigo }) + ')">' + esc(a.actividad) + '</button>' +
+    '<div class="fila sb small"><span class="muted">' + diaSem(a.inicio) + ' ' + dm(a.inicio) + ' al ' + diaSem(a.fin) + ' ' + dm(a.fin) + '</span><span class="muted">' + plazo(a) + '</span></div>' +
+    '<div class="fila">' + barra(a) + '<b style="min-width:44px;text-align:right">' + a.avance + ' %</b></div>';
+  if (a.bloqueo) h += '<p class="small muted" style="line-height:17px">Empieza cuando termine la prioridad ' + a.bloqueo.prioridad + ': «' + esc(a.bloqueo.actividad) + '» (' + esc(a.bloqueo.responsable) + ').</p>';
+  else if (a.estado !== 'Terminada') h += '<button class="btn" onclick="ir(\'registrar\',' + js({ c: a.codigo }) + ')">Registrar avance</button>';
+  return h + '</section>';
+}
+function vMias() {
+  const p = S.u;
+  const ls = ordenar(acts().filter(a => igual(a.usuario, p.usuario)));
+  const vivas = ls.filter(a => a.estado !== 'Terminada'), hechas = ls.filter(a => a.estado === 'Terminada');
+  const n = vivas.filter(a => a.estado === 'Atrasada').length;
+  let h = '<div><h1 style="font-size:26px">Hola, ' + esc(primerNombre(p.nombre)) + '</h1><p class="small muted" style="margin-top:4px">' + esc(p.area) + (p.cargo ? ' · ' + esc(p.cargo) : '') + '</p></div>';
+  if (!ls.length) h += '<div class="card"><p class="b">No tiene actividades asignadas.</p><p class="small muted">Cuando le asignen una, aparecerá aquí.</p></div>';
+  else h += '<p class="muted" style="font-size:14px">' + (vivas.length ? 'Tiene ' + plural(vivas.length, 'actividad pendiente', 'actividades pendientes') + (n ? ', <span class="rojo b">' + plural(n, 'atrasada', 'atrasadas') + '</span>' : '') + '.' : 'Todas sus actividades están terminadas.') + '</p>';
+  h += vivas.map(tarjeta).join('');
+  if (hechas.length) {
+    h += '<button class="btn sutil" onclick="S.f.verHechas=!S.f.verHechas;render()">' + (S.f.verHechas ? 'Ocultar' : 'Ver') + ' terminadas (' + hechas.length + ')</button>';
+    if (S.f.verHechas) h += hechas.map(tarjeta).join('');
+  }
+  if (!admin()) h += '<button class="btn sutil" id="bAct" onclick="conBoton(\'bAct\',\'Actualizando…\',()=>actualizarTodo())">' + ic('reloj', '#5e5048', 20) + 'Actualizar</button>';
+  return { h: h, t: 'Mis actividades' };
+}
+function vMiArea() {
+  const p = S.u;
+  const ar = S.d.areas.find(a => igual(a.area, p.area)) || { area: p.area, responsable: '' };
+  const ls = acts().filter(a => igual(a.area, p.area) && enCurso(a));
+  let h = '<div><h1>' + esc(ar.area) + '</h1><p class="small muted" style="margin-top:4px">' + (ar.responsable ? 'Responsable: ' + esc(ar.responsable) + ' · ' : '') + plural(ls.length, 'actividad', 'actividades') + ' · avance ' + promedio(ls) + ' %</p></div>';
+  h += ls.length ? '<section class="card" style="padding:14px 14px 10px;gap:6px">' + ganttPorProyecto(ls) + '</section>' : '<div class="vacio">Su área no tiene actividades en curso.</div>';
+  return { t: 'Mi área', h: h };
+}
+
+/* ================= Asignar o editar ================= */
+function preparar() {
+  if (S.vista === 'asignar' && !S.f.modo) {
+    const H = S.d.hoy;
+    S.f = { modo: 'nuevo', usuario: S.p.u || '', proyecto: '', prioridad: 1, actividad: '', detalle: '', inicio: H, fin: '', mes: H.slice(0, 7), bp: '' };
+  }
+}
+function nuevaPara(u) { ir('asignar', { u: u }); }
+function editar(c) {
+  const a = acts().find(x => x.codigo === c);
+  S.pila.push({ v: S.vista, p: S.p, f: S.f });
+  S.vista = 'asignar'; S.p = {};
+  S.f = { modo: 'editar', codigo: c, usuario: a.usuario, proyecto: a.proyecto, prioridad: a.prioridad, actividad: a.actividad, detalle: a.detalle, inicio: a.inicio, fin: a.fin, mes: a.inicio.slice(0, 7), bp: '' };
+  render(); window.scrollTo(0, 0);
+}
+function proyectos() {
+  const m = {};
+  acts().forEach(a => { if (a.proyecto) (m[a.proyecto] = m[a.proyecto] || []).push(a); });
+  return m;
+}
+function vAsignar() {
+  const f = S.f;
+  const p = f.usuario ? persona(f.usuario) : null;
+  let h = '<h1>' + (f.modo === 'editar' ? 'Editar actividad' : 'Asignar actividad') + '</h1>';
+  // 1. Persona
+  h += '<section class="card"><h2>1. ¿A quién?</h2>';
+  if (p) h += '<div class="fila"><span class="av">' + iniciales(p.nombre) + '</span><div class="grow"><b style="font-size:16px">' + esc(p.nombre) + '</b><p class="small muted">' + esc(p.cargo || '') + ' · ' + esc(p.area) + '</p></div><button class="btn-mini" onclick="S.f.usuario=\'\';render()">Cambiar</button></div>';
+  else h += '<div class="buscar">' + ic('buscar', '#74655a', 20) + '<input class="in" id="bp" type="search" placeholder="Escriba un nombre" value="' + esc(f.bp) + '" oninput="S.f.bp=this.value;pintar(\'resP\',listaPersonas())" aria-label="Buscar persona" autocomplete="off"></div><div id="resP">' + listaPersonas() + '</div>';
+  h += '</section>';
+  // 2. Actividad
+  h += '<section class="card"><h2>2. ¿Qué debe hacer?</h2>' +
+    '<div><label class="lb" for="fAct">Actividad</label><input class="in" id="fAct" value="' + esc(f.actividad) + '" oninput="S.f.actividad=this.value" placeholder="Por ejemplo: Cambiar los moldes 4 y 7"></div>' +
+    '<div><label class="lb" for="fDet">Detalle (opcional)</label><textarea class="in" id="fDet" oninput="S.f.detalle=this.value" placeholder="Algo que deba saber la persona">' + esc(f.detalle) + '</textarea></div></section>';
+  // 3. Proyecto y prioridad
+  const P = proyectos();
+  const pasos = f.proyecto ? (Object.keys(P).find(k => igual(k, f.proyecto)) ? P[Object.keys(P).find(k => igual(k, f.proyecto))] : []) : [];
+  h += '<section class="card"><h2>3. Proyecto y prioridad</h2>' +
+    '<div><label class="lb" for="fPro">Proyecto (opcional)</label><input class="in" id="fPro" list="lPro" value="' + esc(f.proyecto) + '" onchange="elegirProyecto(this.value)" placeholder="Escriba o elija un proyecto"><datalist id="lPro">' + Object.keys(P).sort().map(k => '<option value="' + esc(k) + '">').join('') + '</datalist>' +
+    '<p class="ayuda">Si la actividad es un paso de un proyecto, escriba el nombre del proyecto.</p></div>';
+  if (pasos.length) h += '<div class="caja" style="display:flex;flex-direction:column;gap:5px"><span class="l">Pasos que ya tiene este proyecto</span>' + pasos.filter(a => a.codigo !== f.codigo).sort((a, b) => a.prioridad - b.prioridad).map(a => '<span class="small fila" style="gap:8px"><span class="num">' + a.prioridad + '</span><span class="grow">' + esc(a.actividad) + ' · ' + esc(primerNombre(a.responsable)) + '</span>' + (a.estado === 'Terminada' ? '<span class="chip g up">LISTA</span>' : '<span class="small muted">' + a.avance + ' %</span>') + '</span>').join('') + '</div>';
+  h += '<div class="fila sb"><div><span class="lb" style="margin:0">Prioridad</span><p class="ayuda" style="margin-top:2px">1 se hace primero</p></div><div class="stepper"><button onclick="prio(-1)" aria-label="Bajar prioridad">−</button><b id="prio">' + f.prioridad + '</b><button onclick="prio(1)" aria-label="Subir prioridad">+</button></div></div>' +
+    (f.proyecto ? '<p class="ayuda" style="margin-top:-6px">En un proyecto, cada paso empieza cuando terminan los de prioridad menor. Pasos con la misma prioridad se hacen a la vez.</p>' : '') + '</section>';
+  // 4. Fechas
+  h += '<section class="card"><h2>4. ¿Cuándo?</h2>' +
+    '<div class="fechas"><div class="' + (!f.fin && f.inicio ? '' : 'activo') + '"><span class="l">Inicio</span><span class="v">' + (f.inicio ? diaSem(f.inicio) + ' ' + dmy(f.inicio) : '—') + '</span></div>' +
+    '<div class="' + (f.inicio && !f.fin ? 'activo' : '') + '"><span class="l">Fin</span><span class="v">' + (f.fin ? diaSem(f.fin) + ' ' + dmy(f.fin) : '<span class="muted" style="font-weight:500">toque el día</span>') + '</span></div></div>' +
+    calendario() +
+    '<div class="chips" role="group" aria-label="Duración rápida">' + [[6, '1 semana'], [13, '2 semanas'], [29, '1 mes']].map(x => '<button onclick="duracion(' + x[0] + ')">' + x[1] + '</button>').join('') + '</div>' +
+    '<p class="ayuda" style="margin-top:-4px">Toque el día de inicio y luego el de fin.' + (f.inicio && f.fin ? ' Son ' + plural(dias(f.inicio, f.fin) + 1, 'día', 'días') + '.' : '') + '</p></section>';
+  h += '<button class="btn" id="bAsig" style="min-height:52px;font-size:16px" onclick="guardarActividad()">' + (f.modo === 'editar' ? 'Guardar cambios' : 'Asignar actividad') + '</button>';
+  if (f.modo !== 'editar') h += '<p class="small muted center">La persona la verá en «Mis actividades» al entrar.</p>';
+  return { t: f.modo === 'editar' ? 'Editar actividad' : 'Asignar', h: h };
+}
+function listaPersonas() {
+  const q = plano(S.f.bp);
+  let ls, titulo;
+  if (q.length < 1) { ls = jefaturas(); titulo = 'Jefaturas'; }
+  else { ls = (S.d.personas || []).filter(p => plano(p.nombre).includes(q) || plano(p.cargo).includes(q) || plano(p.area).includes(q)).slice(0, 8); titulo = ''; }
+  if (!ls.length) return '<p class="small muted" style="padding:6px 2px">Nadie con «' + esc(S.f.bp) + '». Revise el nombre o agregue a la persona en Ajustes → Usuarios.</p>';
+  return (titulo ? '<p class="small b muted" style="margin:2px 0 -4px">' + titulo + ' · o escriba para buscar a cualquier persona</p>' : '') +
+    '<div>' + ls.map(p => '<button class="pp" onclick="elegirPersona(' + js(p.usuario) + ')"><span class="av">' + iniciales(p.nombre) + '</span><span class="grow"><span class="n">' + esc(p.nombre) + '</span><span class="c">' + (p.areaJefe ? 'Jefatura de ' + esc(p.areaJefe) : esc(p.cargo || '') + ' · ' + esc(p.area)) + '</span></span>' + flecha() + '</button>').join('') + '</div>';
+}
+function elegirPersona(u) { S.f.usuario = u; S.f.bp = ''; render(); }
+function elegirProyecto(v) {
+  S.f.proyecto = v.trim();
+  const P = proyectos(), k = Object.keys(P).find(x => igual(x, S.f.proyecto));
+  if (k && S.f.modo !== 'editar') { S.f.proyecto = k; S.f.prioridad = Math.max.apply(null, P[k].map(a => a.prioridad)) + 1; const ult = P[k].reduce((m, a) => a.fin > m ? a.fin : m, ''); if (ult >= S.d.hoy) { S.f.inicio = sumar(ult, 1); S.f.fin = ''; S.f.mes = S.f.inicio.slice(0, 7); } }
+  render();
+}
+function prio(n) { S.f.prioridad = Math.max(1, Math.min(20, S.f.prioridad + n)); pintar('prio', String(S.f.prioridad)); }
+function calendario() {
+  const f = S.f, m = f.mes, y = +m.slice(0, 4), mo = +m.slice(5, 7), H = S.d.hoy;
+  const dw = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7, nd = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  let h = '<div class="cal"><div class="cal-cab"><button onclick="mesCal(-1)" aria-label="Mes anterior">‹</button><b>' + MESES[mo - 1] + ' ' + y + '</b><button onclick="mesCal(1)" aria-label="Mes siguiente">›</button></div>' +
+    '<div class="cal-sem">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => '<span>' + x + '</span>').join('') + '</div><div class="cal-dias">';
+  for (let i = 0; i < dw; i++) h += '<span></span>';
+  for (let d = 1; d <= nd; d++) {
+    const iso = m + '-' + pad(d);
+    const c = [iso === H ? 'hoy' : '', iso < H ? 'pasado' : '', f.inicio && f.fin && iso > f.inicio && iso < f.fin ? 'en' : '', iso === f.inicio ? 'ini' : '', iso === f.fin ? 'fin' : ''].filter(Boolean).join(' ');
+    h += '<button class="' + c + '" onclick="tocarDia(\'' + iso + '\')" aria-label="' + d + ' de ' + MESES[mo - 1] + '">' + d + '</button>';
+  }
+  return h + '</div></div>';
+}
+function mesCal(n) { let y = +S.f.mes.slice(0, 4), m = +S.f.mes.slice(5, 7) + n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } S.f.mes = y + '-' + pad(m); render(); }
+function tocarDia(iso) { const f = S.f; if (!f.inicio || f.fin || iso < f.inicio) { f.inicio = iso; f.fin = ''; } else f.fin = iso; render(); }
+function duracion(n) { if (!S.f.inicio) S.f.inicio = S.d.hoy; S.f.fin = sumar(S.f.inicio, n); S.f.mes = S.f.fin.slice(0, 7); render(); }
+function guardarActividad() {
+  const f = S.f;
+  f.actividad = (document.getElementById('fAct').value || '').trim();
+  f.detalle = (document.getElementById('fDet').value || '').trim();
+  f.proyecto = (document.getElementById('fPro').value || '').trim();
+  if (!f.usuario) { aviso('Elija a la persona.', 'error'); return; }
+  if (!f.actividad) { aviso('Escriba la actividad.', 'error'); return; }
+  if (!f.inicio || !f.fin) { aviso('Elija en el calendario el día de inicio y el de fin.', 'error'); return; }
+  const datosAct = { usuario: f.usuario, proyecto: f.proyecto, prioridad: f.prioridad, actividad: f.actividad, detalle: f.detalle, inicio: f.inicio, fin: f.fin };
+  conBoton('bAsig', 'Guardando…', async () => {
+    if (f.modo === 'editar') {
+      await enLinea('editarActividad', { codigo: f.codigo, datos: datosAct });
+      aviso('Cambios guardados.'); atras(); return;
+    }
+    await enLinea('asignar', { datos: datosAct });
+    const p = persona(f.usuario);
+    abrirModal('<h2>Actividad asignada</h2><p style="font-size:15px;line-height:21px">«' + esc(f.actividad) + '» quedó asignada a <b>' + esc(p ? p.nombre : f.usuario) + '</b>, del ' + dm(f.inicio) + ' al ' + dm(f.fin) + '.</p>' +
+      (f.proyecto ? '<button class="btn" onclick="otroPaso()">Agregar el siguiente paso del proyecto</button>' : '<button class="btn" onclick="otraActividad()">Asignar otra actividad</button>') +
+      '<button class="btn sutil" onclick="cerrarModal();ir(\'avance\')">Ver el avance</button>');
+  });
+}
+function otroPaso() { const f = S.f; S.f = { modo: 'nuevo', usuario: '', proyecto: f.proyecto, prioridad: f.prioridad + 1, actividad: '', detalle: '', inicio: sumar(f.fin, 1), fin: '', mes: sumar(f.fin, 1).slice(0, 7), bp: '' }; cerrarModal(); render(); window.scrollTo(0, 0); }
+function otraActividad() { S.f = {}; cerrarModal(); preparar(); render(); window.scrollTo(0, 0); }
+
+/* ================= Ajustes (administrador) y cuenta ================= */
+function vAjustes() {
+  const p = S.u;
+  const fila = (onclick, icono, t, s) => '<button class="link" onclick="' + onclick + '"><span class="ico t">' + ic(icono, '#235f70') + '</span><span class="grow"><span class="lt">' + t + '</span><span class="ls">' + s + '</span></span>' + flecha() + '</button>';
+  let h = '<p class="muted" style="font-size:13px">Sesión de ' + esc(p.nombre) + ' · administrador</p>';
+  h += fila("ir('usuarios')", 'usuario', 'Usuarios', plural((S.d.usuarios || []).filter(u => u.activo).length, 'persona activa', 'personas activas') + ' · agregar, editar o quitar');
+  h += fila("ir('areas')", 'areas', 'Áreas', plural(S.d.areas.filter(a => a.activa).length, 'área', 'áreas') + ' · agregar, editar o quitar');
+  h += fila("ir('clave')", 'candado', 'Cambiar mi contraseña', 'Para entrar al programa');
+  h += fila("ir('envios')", 'celular', 'Este celular', (S.equipo ? 'Recordado' : 'Sin recordar') + (pendientes().length ? ' · ' + plural(pendientes().length, 'avance por enviar', 'avances por enviar') : ' · todo enviado'));
+  if (S.d.hojaUrl) h += '<a class="link" href="' + esc(S.d.hojaUrl) + '" target="_blank" rel="noopener"><span class="ico t">' + ic('hoja', '#235f70') + '</span><span class="grow"><span class="lt">Abrir la hoja de cálculo</span><span class="ls">Hoja «' + NOMBRE_HOJA + '»</span></span>' + flecha() + '</a>';
+  h += '<button class="btn peligro" onclick="salir()">' + ic('salir', '#8d2e1e', 20) + 'Cerrar sesión</button>';
+  return { t: 'Ajustes', h: h };
+}
+function vCuenta() {
+  const p = S.u;
+  let h = '<section class="card"><div class="fila"><span class="av" style="width:48px;height:48px;font-size:16px">' + iniciales(p.nombre) + '</span><div class="grow"><b style="font-size:17px">' + esc(p.nombre) + '</b><p class="small muted">' + esc(p.cargo || '') + ' · ' + esc(p.area) + '</p><p class="small muted">Usuario: ' + esc(p.usuario) + '</p></div></div></section>';
+  h += '<button class="link" onclick="ir(\'clave\')"><span class="ico t">' + ic('candado', '#235f70') + '</span><span class="grow"><span class="lt">Cambiar mi contraseña</span></span>' + flecha() + '</button>';
+  h += '<button class="link" onclick="ir(\'envios\')"><span class="ico t">' + ic('celular', '#235f70') + '</span><span class="grow"><span class="lt">Este celular</span><span class="ls">' + (S.equipo ? 'Recordado' : 'Sin recordar') + (pendientes().length ? ' · ' + plural(pendientes().length, 'avance por enviar', 'avances por enviar') : ' · todo enviado') + '</span></span>' + flecha() + '</button>';
+  h += '<button class="btn peligro" onclick="salir()">' + ic('salir', '#8d2e1e', 20) + 'Cerrar sesión</button>';
+  return { t: 'Mi cuenta', h: h };
+}
+function vUsuarios() {
+  const q = plano(S.f.bu);
+  const us = (S.d.usuarios || []).filter(u => !q || plano(u.nombre).includes(q) || plano(u.usuario).includes(q) || plano(u.area).includes(q));
+  let h = '<button class="btn" style="background:transparent;border:1px dashed #a69587;color:var(--teal)" onclick="ir(\'usuario\',{nuevo:true})">+ Agregar usuario</button>';
+  h += '<div class="buscar">' + ic('buscar', '#74655a', 20) + '<input class="in" id="bu" type="search" placeholder="Buscar por nombre o área" value="' + esc(S.f.bu || '') + '" oninput="S.f.bu=this.value;render()" aria-label="Buscar usuario"></div>';
+  const areas = []; us.forEach(u => { if (areas.indexOf(u.area) < 0) areas.push(u.area); });
+  areas.sort((a, b) => a.localeCompare(b));
+  if (!us.length) h += '<div class="vacio">Sin resultados.</div>';
+  areas.forEach(ar => {
+    const ls = us.filter(u => u.area === ar).sort((a, b) => (b.activo - a.activo) || a.nombre.localeCompare(b.nombre));
+    h += '<section><h2 style="margin-bottom:6px">' + esc(ar || 'Sin área') + ' <span class="small muted">· ' + ls.length + '</span></h2><div class="card" style="padding:4px 14px;gap:0">' +
+      ls.map(u => '<button class="pp" onclick="ir(\'usuario\',' + js({ u: u.usuario }) + ')"><span class="av"' + (u.activo ? '' : ' style="background:var(--beige);color:var(--muted2)"') + '>' + iniciales(u.nombre) + '</span><span class="grow"><span class="n"' + (u.activo ? '' : ' style="color:var(--muted)"') + '>' + esc(u.nombre) + '</span><span class="c">' + esc(u.usuario) + (u.cargo ? ' · ' + esc(u.cargo) : '') + '</span></span>' +
+        (u.rol === 'administrador' ? '<span class="chip g up">ADMIN</span>' : '') + (!u.activo ? '<span class="chip b up">INACTIVO</span>' : !u.tieneClave ? '<span class="chip a up">SIN CLAVE</span>' : '') + '</button>').join('') + '</div></section>';
+  });
+  return { t: 'Usuarios', h: h };
+}
+function sugerirUsuario(n) { const p = plano(n).replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? p[0] + '.' + p[p.length - 1] : p[0]) : ''; }
+function vUsuario() {
+  const nuevo = !!S.p.nuevo;
+  const u = nuevo ? null : (S.d.usuarios || []).find(x => x.usuario === S.p.u);
+  if (!nuevo && !u) return { t: 'Usuario', h: '<div class="vacio">No se encontró el usuario.</div>' };
+  if (!S.f.listo) S.f = nuevo ? { listo: 1, nombre: '', usuario: '', area: '', cargo: '', rol: 'usuario', activo: true, tocado: false } : { listo: 1, nombre: u.nombre, usuario: u.usuario, area: u.area, cargo: u.cargo, rol: u.rol, activo: u.activo };
+  const f = S.f;
+  const segs = (k, ops) => '<div class="seg" style="grid-template-columns:repeat(' + ops.length + ',minmax(0,1fr))">' + ops.map(o => '<button class="' + (f[k] === o[0] ? 'on' : '') + '" onclick="S.f.' + k + '=' + js(o[0]) + ';render()">' + o[1] + '</button>').join('') + '</div>';
+  let h = '<section class="card">' +
+    '<div><label class="lb" for="uN">Nombre y apellido</label><input class="in" id="uN" value="' + esc(f.nombre) + '" oninput="S.f.nombre=this.value' + (nuevo ? ';if(!S.f.tocado){S.f.usuario=sugerirUsuario(this.value);document.getElementById(\'uU\').value=S.f.usuario}' : '') + '"></div>' +
+    '<div><label class="lb" for="uU">Usuario para entrar</label><input class="in" id="uU" value="' + esc(f.usuario) + '" autocapitalize="none" ' + (nuevo ? 'oninput="S.f.usuario=this.value;S.f.tocado=true"' : 'readonly') + '><p class="ayuda">' + (nuevo ? 'Sin tildes ni espacios, por ejemplo: maria.lata' : 'El usuario no se puede cambiar.') + '</p></div>' +
+    '<div class="g2"><div><label class="lb" for="uA">Área</label><select class="in" id="uA" onchange="S.f.area=this.value"><option value="">Elija…</option>' + S.d.areas.filter(a => a.activa || igual(a.area, f.area)).map(a => '<option' + (igual(a.area, f.area) ? ' selected' : '') + '>' + esc(a.area) + '</option>').join('') + '</select></div>' +
+    '<div><label class="lb" for="uC">Cargo</label><input class="in" id="uC" value="' + esc(f.cargo) + '" oninput="S.f.cargo=this.value"></div></div>' +
+    '<div><span class="lb">Tipo de usuario</span>' + segs('rol', [['usuario', 'Usuario'], ['administrador', 'Administrador']]) + '<p class="ayuda">' + (f.rol === 'administrador' ? 'Ve todas las áreas, asigna actividades y administra usuarios y áreas.' : 'Ve las actividades de su área y registra el avance de las suyas.') + '</p></div>' +
+    (nuevo ? '' : '<div><span class="lb">Estado</span>' + segs('activo', [[true, 'Activo'], [false, 'Inactivo']]) + '</div>') +
+    '<button class="btn" id="bUsu" onclick="guardarUsu(' + (nuevo ? 'true' : 'false') + ')">' + (nuevo ? 'Crear usuario' : 'Guardar cambios') + '</button></section>';
+  if (!nuevo) {
+    h += '<section class="card pad14"><div class="fila sb"><div><b>Contraseña</b><p class="small muted">' + (!u.tieneClave ? 'Todavía no tiene clave.' : u.debeCambiar ? 'Tiene una clave temporal sin cambiar.' : 'Último ingreso: ' + (u.ultimoIngreso ? fechaHora(u.ultimoIngreso) : 'nunca')) + '</p></div>' +
+      '<button class="btn out chico" id="bTmp" onclick="claveTmp(' + js(u.usuario) + ')">Crear clave temporal</button></div><p class="small muted">Úsela si es la primera vez que entra o si olvidó su contraseña. Al entrar, el programa le pedirá cambiarla.</p></section>';
+    h += celularesDe(u.usuario);
+    if (u.usuario !== S.u.usuario) h += '<button class="btn peligro" id="bEli" onclick="eliminarUsu(' + js(u.usuario) + ')">Eliminar usuario</button>';
+  }
+  return { t: nuevo ? 'Nuevo usuario' : esc(primerNombre(u.nombre)), h: h };
+}
+function mostrarClave(usuario, clave) {
+  abrirModal('<h2>Clave temporal</h2><p class="small muted">Entréguesela a la persona. Al entrar, el programa le pedirá cambiarla.</p>' +
+    '<div class="caja"><span class="l">Usuario</span><span class="v">' + esc(usuario) + '</span></div><div class="clave">' + esc(clave) + '</div>' +
+    '<p class="xs muted">Esta clave no se vuelve a mostrar.</p><button class="btn" onclick="cerrarModal()">Listo</button>');
+}
+function guardarUsu(nuevo) {
+  const f = S.f;
+  conBoton('bUsu', 'Guardando…', async () => {
+    const r = await enLinea('guardarUsuario', { datos: { original: nuevo ? '' : f.usuario, nombre: f.nombre, usuario: f.usuario, area: f.area, cargo: f.cargo, rol: f.rol, activo: f.activo } });
+    if (nuevo) { atras(); mostrarClave(f.usuario, r.clave); } else { aviso('Cambios guardados.'); atras(); }
+  });
+}
+function claveTmp(u) { conBoton('bTmp', 'Creando…', async () => { const r = await enLinea('claveTemporal', { usuario: u }); render(); mostrarClave(u, r.clave); }); }
+function eliminarUsu(u) {
+  abrirModal('<h2>¿Eliminar a este usuario?</h2><p class="small muted">Si tiene actividades, queda desactivado para no perder su historial.</p><button class="btn" style="background:var(--red)" id="bEliOk" onclick="conBoton(\'bEliOk\',\'Eliminando…\',async()=>{const r=await enLinea(\'eliminarUsuario\',{usuario:' + js(u) + '});cerrarModal();aviso(r.mensaje);atras();})">Eliminar</button><button class="btn sutil" onclick="cerrarModal()">Cancelar</button>');
+}
+function vAreas() {
+  let h = '<button class="btn" style="background:transparent;border:1px dashed #a69587;color:var(--teal)" onclick="ir(\'areaForm\',{nueva:true})">+ Agregar área</button>';
+  h += '<section class="card" style="padding:4px 14px;gap:0">' + S.d.areas.slice().sort((a, b) => (b.activa - a.activa) || a.area.localeCompare(b.area)).map(a => {
+    const np = (S.d.usuarios || []).filter(u => u.activo && igual(u.area, a.area)).length, na = acts().filter(x => igual(x.area, a.area) && x.estado !== 'Terminada').length;
+    return '<button class="pp" onclick="ir(\'areaForm\',' + js({ a: a.area }) + ')"><span class="grow"><span class="n">' + esc(a.area) + '</span><span class="c">' + (a.responsable ? esc(a.responsable) : 'Sin responsable') + ' · ' + plural(np, 'persona', 'personas') + ' · ' + plural(na, 'actividad', 'actividades') + '</span></span>' + (a.activa ? '' : '<span class="chip b up">INACTIVA</span>') + flecha() + '</button>';
+  }).join('') + '</section>';
+  return { t: 'Áreas', h: h };
+}
+function vAreaForm() {
+  const nueva = !!S.p.nueva;
+  const a = nueva ? null : S.d.areas.find(x => x.area === S.p.a);
+  if (!S.f.listo) S.f = nueva ? { listo: 1, area: '', usuarioResp: '', activa: true } : { listo: 1, area: a.area, usuarioResp: a.usuarioResp, activa: a.activa };
+  const f = S.f;
+  const gente = (S.d.usuarios || []).filter(u => u.activo).sort((x, y) => x.nombre.localeCompare(y.nombre));
+  let h = '<section class="card">' +
+    '<div><label class="lb" for="aN">Nombre del área</label><input class="in" id="aN" value="' + esc(f.area) + '" oninput="S.f.area=this.value" placeholder="Por ejemplo: Mantenimiento"></div>' +
+    '<div><label class="lb" for="aR">Responsable (jefatura)</label><select class="in" id="aR" onchange="S.f.usuarioResp=this.value"><option value="">Sin responsable</option>' + gente.map(u => '<option value="' + esc(u.usuario) + '"' + (u.usuario === f.usuarioResp ? ' selected' : '') + '>' + esc(u.nombre) + ' · ' + esc(u.area) + '</option>').join('') + '</select><p class="ayuda">Aparece junto al área en el avance y primero al asignar actividades.</p></div>' +
+    (nueva ? '' : '<div><span class="lb">Estado</span><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + [[true, 'Activa'], [false, 'Inactiva']].map(o => '<button class="' + (f.activa === o[0] ? 'on' : '') + '" onclick="S.f.activa=' + o[0] + ';render()">' + o[1] + '</button>').join('') + '</div></div>') +
+    '<button class="btn" id="bArea" onclick="guardarAre(' + (nueva ? 'true' : 'false') + ')">' + (nueva ? 'Crear área' : 'Guardar cambios') + '</button></section>';
+  if (!nueva) h += '<button class="btn peligro" id="bAreaEli" onclick="conBoton(\'bAreaEli\',\'Eliminando…\',async()=>{const r=await enLinea(\'eliminarArea\',{area:' + js(a.area) + '});aviso(r.mensaje);atras();})">Eliminar área</button><p class="small muted center">Si el área tiene personas o actividades, queda desactivada.</p>';
+  return { t: nueva ? 'Nueva área' : esc(a.area), h: h };
+}
+function guardarAre(nueva) {
+  const f = S.f;
+  conBoton('bArea', 'Guardando…', async () => { await enLinea('guardarArea', { datos: { original: nueva ? '' : S.p.a, area: f.area, usuarioResp: f.usuarioResp, activa: f.activa } }); aviso('Área guardada.'); atras(); });
+}
+
+
+/* ================= Ingreso y contraseña ================= */
+function vIngreso() {
+  const aviso0 = !SERVICIO_LISTO ? '<div class="error">Falta el enlace del servicio en config.js (el enlace de Apps Script que termina en /exec).</div>'
+    : (!S.enLinea ? '<div class="alerta">' + ic('sinred', '#8a6a1f', 18) + '<span>Sin conexión. Para entrar la primera vez en este celular hace falta internet; después ya no.</span></div>' : '');
+  return '<div class="ingreso">' +
+    '<div class="center"><img src="' + LOGO_CLARO + '" alt="ARTESA" style="height:42px;width:auto;display:inline-block">' +
+    '<h1 style="margin-top:16px">' + NOMBRE_PROGRAMA + '</h1><p class="small muted" style="margin-top:6px">Seguimiento de actividades por área</p></div>' + aviso0 +
+    (window.__DEMO ? '<div class="demo"><b>Vista previa con datos de ejemplo.</b> Entre como:<div class="g3" style="margin-top:8px">' +
+      [['ruben.cazorla', 'Gerente'], ['walter.calle', 'Jefatura'], ['samuel.chillogalli', 'Trabajador']].map(x => '<button class="btn-mini" onclick="entrarDemo(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div></div>' : '') +
+    '<form class="card" style="padding:20px;gap:14px" onsubmit="entrar(event)">' +
+    '<div><label class="lb" for="usr">Usuario</label><input class="in" id="usr" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido" required></div>' +
+    '<div><label class="lb" for="clv">Contraseña</label><input class="in" id="clv" type="password" autocomplete="current-password" required></div>' +
+    '<label class="chk"><input type="checkbox" id="recordar" checked><span><b>Recordar este celular</b><span class="small muted" style="display:block">No vuelve a pedir la contraseña y abre sin internet. Desmárquelo en un celular prestado.</span></span></label>' +
+    '<button class="btn" id="bEntrar" type="submit" style="min-height:52px;font-size:16px">Entrar</button>' +
+    '<p class="small muted center" style="line-height:17px">Si olvidó su contraseña, pídale una nueva al administrador.</p>' +
+    '<div id="msgIngreso" class="error" hidden></div></form>' +
+    '<div class="fila" style="justify-content:center;gap:7px"><span class="punto"></span><span class="small muted">Hoja «' + NOMBRE_HOJA + '»</span></div></div>';
+}
+/** Nombre corto del celular para la pestaña Dispositivos («Android · Chrome · app»). */
+function nombreEquipo() {
+  const ua = navigator.userAgent || '';
+  const so = /Android/i.test(ua) ? 'Android' : /iPhone/i.test(ua) ? 'iPhone' : /iPad/i.test(ua) ? 'iPad' : /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : 'Equipo';
+  const nav = /SamsungBrowser/i.test(ua) ? 'Samsung Internet' : /EdgA?\//i.test(ua) ? 'Edge' : /Firefox|FxiOS/i.test(ua) ? 'Firefox' : /CriOS|Chrome/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : 'navegador';
+  const m = ua.match(/Android [\d.]+; (?:[a-z]{2}(?:-[a-z]{2})?; )?([^;)]+?)(?: Build|\))/i);
+  const modelo = m && m[1] && m[1].trim() !== 'K' ? ' ' + m[1].trim() : '';
+  return (so + modelo + ' · ' + nav + (EN_GOOGLE ? '' : ' · app')).slice(0, 80);
+}
+function entrar(ev) {
+  ev.preventDefault();
+  const usuario = document.getElementById('usr').value.trim();
+  const clave = document.getElementById('clv').value;
+  const recordar = document.getElementById('recordar').checked;
+  const msg = document.getElementById('msgIngreso');
+  msg.hidden = true;
+  conBoton('bEntrar', 'Entrando…', async () => {
+    try {
+      const r = await api('autenticar', { usuario: usuario, clave: clave, recordar: recordar, equipo: nombreEquipo() });
+      S.sesion = r.sesion; S.u = r.usuario; S.debeCambiar = !!r.debeCambiar;
+      if (r.equipo && r.equipo.llave) {
+        S.equipo = { id: r.equipo.id, llave: r.equipo.llave, equipo: r.equipo.equipo, creado: r.equipo.creado };
+        await Local.set('equipo', S.equipo); await Local.set('usuario', S.u); await Local.set('sesion', S.sesion); await Local.set('debeCambiar', S.debeCambiar);
+        if (!EN_GOOGLE) await Local.set('servicio', URL_SERVICIO);
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        Guardado.quitar();
+      } else {
+        S.equipo = null;
+        Guardado.poner({ sesion: S.sesion, u: S.u, debeCambiar: S.debeCambiar, hasta: Date.now() + 12 * 3600 * 1000 });
+      }
+      S.vista = inicio(); S.tab = inicio(); S.p = {}; S.pila = []; S.base = null; S.d = null;
+      S.ocupado = false;
+      await leerCola();
+      if (S.debeCambiar) render(); else await cargarDatos();
+    } catch (e) {
+      msg.textContent = e.sinRed ? 'Sin conexión. Para entrar la primera vez hace falta internet.' : e.message; msg.hidden = false;
+      throw e;
+    }
+  });
+}
+function entrarDemo(u) { document.getElementById('usr').value = u; document.getElementById('clv').value = '1234'; document.getElementById('bEntrar').click(); }
+function formClave(forzado) {
+  return '<div class="center"><img src="' + LOGO_CLARO + '" alt="ARTESA" style="height:36px;width:auto;display:' + (forzado ? 'inline-block' : 'none') + '"><h1 style="margin-top:' + (forzado ? 14 : 0) + 'px">' + (forzado ? 'Cree su contraseña' : 'Cambiar contraseña') + '</h1>' +
+    (forzado ? '<p class="small muted" style="margin-top:6px">Hola, ' + esc(primerNombre(S.u.nombre)) + '. Cambie la clave temporal por una que usted recuerde.</p>' : '') + '</div>' +
+    '<form class="card" style="padding:20px;gap:14px" onsubmit="guardarClave(event,' + (forzado ? 'true' : 'false') + ')">' +
+    '<div><label class="lb" for="c0">' + (forzado ? 'Clave temporal' : 'Contraseña actual') + '</label><input class="in" id="c0" type="password" autocomplete="current-password" required></div>' +
+    '<div><label class="lb" for="c1">Contraseña nueva</label><input class="in" id="c1" type="password" autocomplete="new-password" minlength="4" required><p class="ayuda">Al menos 4 caracteres.</p></div>' +
+    '<div><label class="lb" for="c2">Repita la contraseña nueva</label><input class="in" id="c2" type="password" autocomplete="new-password" required></div>' +
+    '<button class="btn" id="bClave" type="submit">Guardar contraseña</button>' +
+    (forzado ? '<button class="btn sutil" type="button" onclick="salir()">Salir</button>' : '') + '</form>';
+}
+function guardarClave(ev, forzado) {
+  ev.preventDefault();
+  const a = document.getElementById('c0').value, n = document.getElementById('c1').value, n2 = document.getElementById('c2').value;
+  if (n !== n2) { aviso('Las contraseñas nuevas no coinciden.', 'error'); return; }
+  conBoton('bClave', 'Guardando…', async () => {
+    await api('cambiarClave', { actual: a, nueva: n });
+    S.debeCambiar = false; Local.set('debeCambiar', false);
+    const g = Guardado.leer(); if (g) { g.debeCambiar = false; Guardado.poner(g); }
+    aviso('Contraseña guardada.');
+    S.ocupado = false;
+    if (forzado) { S.vista = inicio(); S.tab = inicio(); await cargarDatos(); } else atras();
+  });
+}
+function vClave() { return { t: 'Contraseña', h: formClave(false) }; }
+
+/* ================= Este celular: recordado, conexión y envíos ================= */
+function vEnvios() {
+  const p = pendientes(), otros = S.cola.filter(x => !igual(x.usuario, S.u.usuario));
+  let h = '<span id="estadoEnvios" hidden></span>';
+  h += '<section class="card"><div class="fila sb"><h2>Este celular</h2>' + (S.equipo ? '<span class="chip g up">RECORDADO</span>' : '<span class="chip b up">SIN RECORDAR</span>') + '</div>';
+  if (S.equipo) h += '<div><p class="b" style="font-size:16px">' + esc(S.equipo.equipo || 'Celular') + '</p><p class="small muted" style="margin-top:2px">Recordado desde el ' + dmy(isoHoraLocal(S.equipo.creado).slice(0, 10)) + ' para ' + esc(S.u.nombre) + '. Entra sin contraseña y abre sin internet.</p></div>';
+  else h += '<p class="small muted">Entró sin «Recordar este celular»: la sesión dura 12 horas y lo que no se envíe se pierde al cerrar sesión. Para recordarlo, cierre sesión y entre de nuevo con la casilla marcada.</p>';
+  h += '<div class="g2"><div class="caja"><span class="l">Conexión</span><span class="v" style="font-size:14px">' + (Envios.corriendo ? 'Enviando…' : S.enLinea ? 'En línea' : 'Sin conexión') + '</span></div>' +
+    '<div class="caja"><span class="l">Último envío a la hoja</span><span class="v" style="font-size:14px">' + (Envios.ultimo ? fechaHora(isoHoraLocal(Envios.ultimo)) : '—') + '</span></div></div>';
+  h += '<p class="small muted">Actividades descargadas el ' + (S.descargado ? fechaHora(isoHoraLocal(S.descargado)) : '—') + '.</p>';
+  h += p.length ? '<button class="btn" id="bEnviar" onclick="conBoton(\'bEnviar\',\'Enviando…\',()=>Envios.enviar(true))">' + ic('enviar', '#fff', 19) + 'Enviar ahora a la hoja</button>'
+    : '<button class="btn out" id="bAct2" onclick="conBoton(\'bAct2\',\'Actualizando…\',()=>actualizarTodo())">' + ic('reloj', 'currentColor', 18) + 'Actualizar datos</button>';
+  h += '</section>';
+  h += '<section><h2 style="margin-bottom:4px">Por enviar a la hoja</h2><p class="small muted" style="margin-bottom:10px">' + (p.length ? 'Se envían solos cuando hay internet, en el orden en que se registraron y con su hora.' : 'Todo lo registrado en este celular ya está en la hoja.') + '</p>';
+  if (p.length) {
+    h += '<section class="card" style="padding:4px 14px;gap:0">' + p.map(it =>
+      '<div class="reg"><span class="f">' + fechaHora(isoHoraLocal(it.hecho_en)) + '</span><span class="n" style="font-size:13px;font-weight:600">' + esc(it.actividad || it.codigo) + '</span><span class="v">' + it.avance + ' %</span>' +
+      '<span class="d">' + (it.estado === 'error' ? '<span class="chip r up">ERROR</span>' : '<span class="chip a up">POR ENVIAR</span>') + esc(it.observacion || '') + '</span>' +
+      (it.estado === 'error' ? '<span class="d" style="color:var(--red)">' + esc(it.error) + '<button class="btn-mini" style="margin-left:auto;color:var(--red)" onclick="descartar(' + js(it.cola_id) + ')">Descartar</button></span>' : '') + '</div>').join('') + '</section>';
+  }
+  h += '</section>';
+  if (otros.length) h += '<div class="alerta">' + ic('alerta', '#8a6a1f', 18) + '<span>' + (otros.length === 1 ? 'Hay 1 avance' : 'Hay ' + otros.length + ' avances') + ' de ' + esc(Array.from(new Set(otros.map(x => x.usuario))).join(', ')) + ' en este celular. Se envían cuando esa persona entre aquí.</span></div>';
+  if (!EN_GOOGLE && !instalada()) {
+    h += '<section class="card pad14"><div class="fila">' + ic('instalar', '#235f70', 22) + '<span class="grow"><span class="b" style="display:block;font-size:15px">Instalar en la pantalla de inicio</span><span class="small muted">Así abre como una app, sin barra del navegador y sin internet.</span></span></div>' +
+      (window.__pedirInstalar ? '<button class="btn out" onclick="instalarApp()">Instalar la app</button>' : '<p class="small muted">En el menú del navegador elija «Instalar app» o «Agregar a pantalla de inicio».</p>') + '</section>';
+  }
+  h += '<aside class="nota">' + ic('info', '#5e5048', 20) + '<span>Cada avance se guarda primero en este celular y luego se envía a la hoja «' + NOMBRE_HOJA + '». Si llega dos veces, no se repite. En la hoja queda la hora en que se registró y el celular que lo envió.</span></aside>';
+  return { t: 'Este celular', h: h };
+}
+async function descartar(id) {
+  if (S.f.descartar !== id) { S.f.descartar = id; aviso('Toque «Descartar» otra vez para borrar ese avance del celular. No se puede deshacer.', 'error'); return; }
+  await Local.quitar('cola', id);
+  S.f.descartar = '';
+  await leerCola(); recomponer(); render();
+  aviso('Avance descartado.');
+}
+/** Celulares recordados de una persona (pantalla de usuario, administrador). */
+function celularesDe(usuario) {
+  const ls = (S.d.dispositivos || []).filter(x => igual(x.usuario, usuario));
+  return '<section class="card pad14" style="gap:0"><div class="fila sb" style="margin-bottom:4px"><b>Celulares recordados</b><span class="small b muted">' + ls.length + '</span></div>' +
+    (ls.length ? ls.map(x => '<div class="pp" style="cursor:default"><span class="ico t" style="width:38px;height:38px">' + ic('celular', '#235f70', 20) + '</span><span class="grow"><span class="n" style="font-size:14px">' + esc(x.equipo) + '</span><span class="c">Desde ' + fechaHora(x.creado) + ' · último uso ' + fechaHora(x.ultimoUso) + '</span></span><button class="btn-mini" style="color:var(--red)" onclick="quitarCelular(' + js(x.id) + ')">Quitar</button></div>').join('')
+      : '<p class="small muted" style="padding:6px 0">Ninguno. Al entrar con «Recordar este celular» aparece aquí.</p>') + '</section>';
+}
+function quitarCelular(id) {
+  abrirModal('<h2>¿Quitar este celular?</h2><p class="small muted">La persona tendrá que entrar de nuevo con su contraseña en ese celular.</p><button class="btn" style="background:var(--red)" id="bQuitar" onclick="conBoton(\'bQuitar\',\'Quitando…\',async()=>{const r=await enLinea(\'quitarEquipo\',{id:' + js(id) + '});cerrarModal();aviso(r.mensaje);render();})">Quitar celular</button><button class="btn sutil" onclick="cerrarModal()">Cancelar</button>');
+}
+
+/* ================= Arranque ================= */
+(async function arrancar() {
+  await Local.abrir();
+  let eq = null, u = null, datos = null;
+  try {
+    eq = await Local.get('equipo'); u = await Local.get('usuario');
+    await leerCola();
+    Envios.ultimo = (await Local.get('ultimoEnvio')) || '';
+    if (!EN_GOOGLE && SERVICIO_LISTO) await Local.set('servicio', URL_SERVICIO);
+  } catch (e) { /* sin almacenamiento */ }
+  if (eq && eq.llave && u) {
+    // Celular recordado: entra directo, con lo último descargado, aunque no haya internet.
+    S.equipo = eq; S.u = u; S.vista = inicio(); S.tab = inicio();
+    try { S.sesion = (await Local.get('sesion')) || ''; S.debeCambiar = !!(await Local.get('debeCambiar')); datos = await Local.get('datos'); S.descargado = (await Local.get('descargado')) || ''; } catch (e) { /* sin datos guardados */ }
+    if (datos) { S.base = datos; recomponer(); }
+    render();
+    conectar();
+    return;
+  }
+  const g = Guardado.leer();
+  if (g && g.sesion && g.hasta > Date.now()) {
+    S.sesion = g.sesion; S.u = g.u; S.debeCambiar = !!g.debeCambiar; S.vista = inicio(); S.tab = inicio();
+    if (S.debeCambiar) render(); else cargarDatos();
+  } else {
+    render();
+    if (SERVICIO_LISTO && !window.__DEMO) api('inicio').catch(() => { if (S.vista === 'ingreso') render(); });
+  }
+})();
+/** Con el celular recordado: abre sesión con su llave, descarga la hoja y envía lo pendiente. */
+async function conectar() {
+  try { await renovarSesion(); }
+  catch (e) {
+    if (!S.u) return;
+    if (!S.base) { cargarDatos(); return; }
+    pintarBanda();
+    return;
+  }
+  if (S.debeCambiar) { render(); return; }
+  await cargarDatos(true);
+}
+let ultimoIntento = 0;
+function alVolverInternet() {
+  if (!S.u || Date.now() - ultimoIntento < 8000) return;
+  ultimoIntento = Date.now();
+  marcarRed(true);
+  if (S.equipo && !S.base) { conectar(); return; }
+  Envios.enviar().then(() => {
+    const viejo = !S.descargado || Date.now() - new Date(S.descargado).getTime() > 10 * 60000;
+    if (viejo && !pendientes().length) cargarDatos(true);
+  });
+}
+window.addEventListener('online', alVolverInternet);
+window.addEventListener('offline', () => marcarRed(false));
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !S.u) return;
+  if (S.base && S.d && hoyLocal() !== S.d.hoy) { recomponer(); refrescarSiSeguro(); }
+  alVolverInternet();
+});
+setInterval(() => { if (S.u && !Envios.corriendo && pendientes().some(x => x.estado !== 'error')) Envios.enviar(); }, 45000);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pedirInstalar = e; pintarBanda(); });
+if (!EN_GOOGLE && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* sin trabajo sin conexión en este navegador */ });
+  navigator.serviceWorker.addEventListener('message', ev => {
+    const m = ev.data || {};
+    if (m.tipo !== 'enviados') return;
+    leerCola().then(() => {
+      recomponer(); refrescarSiSeguro();
+      if (m.n) { Envios.ultimo = new Date().toISOString(); aviso(m.n === 1 ? 'Se envió 1 avance a la hoja.' : 'Se enviaron ' + m.n + ' avances a la hoja.'); cargarDatos(true); }
+    });
+  });
+}
+
+</script>
+</body>
+</html>
